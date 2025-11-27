@@ -34,7 +34,23 @@ export const model = {
         return workout;
     },
 
+
     /**
+     * Generates the days date
+     */
+    setDate(){
+        return "2025-11-27"; //placeholder
+    },
+
+
+    /**
+     * Generates a ID for a workout that is unique (Need to check firebase for existing IDs???)
+     */
+    generateWorkoutID(){
+        return 1; //placeholder
+    },
+
+     /**
      * Creates a exercise object for the current workout
      * @param {*} exercise an exercise object from the API
      * @returns 
@@ -48,28 +64,14 @@ export const model = {
     },
 
     /**
-     * Generates the days date
-     */
-    setDate(){
-
-    },
-
-
-    /**
-     * Generates a ID for a workout that is unique (Need to check firebase for existing IDs???)
-     */
-    generateWorkoutID(){
-
-    },
-
-    /**
      * Add an exercise to the current workout
-     * @param {} exercise 
+     * @param {} exercise An exercise object from the API
      */
     addExercise(exercise) {
-        const exerciseInWorkout = this.createExerciseInWorkout(exercise);
-        this.currentWorkout.exercises = [...this.currentWorkout.exercises, exerciseInWorkout];
+        const newExerciseInWorkout = this.createExerciseInWorkout(exercise); 
+        this.currentWorkout.exercises = [...this.currentWorkout.exercises, newExerciseInWorkout];
     },
+
 
     /**
      * Remove an exercise from the current workout
@@ -82,19 +84,48 @@ export const model = {
         this.currentWorkout.exercises = this.currentWorkout.exercises.filter(exerciseFilterCB);
     },
 
+    createSet(reps, weight){
+        return {
+            setID: null, //generate a unique set ID, probably same as index for each exercise, might be unnecessary (TODO)
+            reps: reps ?? 0,
+            weight: weight ?? 0,
+        };
+    },
+
     /**
      * Adds a set of a desired number of repetitions and weight to an exercise in the workout
      * @param {*} reps 
      * @param {*} weight 
      */
-    addSet(reps, weight){
-        return{
-            reps: reps,
-            weight: weight
+    addSet(exerciseId, reps, weight){
+        const newSet = this.createSet(reps, weight);
+
+        function findExerciseCB(ex){
+            return ex.exerciseId === exerciseId;
+        }
+        
+        const exercise = this.currentWorkout.exercises.find(findExerciseCB);
+        if (exercise) {
+            exercise.sets = [...exercise.sets, newSet];
         };
     },
 
-
     
+    changeReps(exerciseId, setID, reps){
+    },
+
+    changeWeight(exerciseId, setID, weight){
+    },
+
+    /**
+     * Removes a set from an exercise in the workout
+     * @param {*} exerciseId 
+     * @param {*} setID 
+     * @returns 
+     */
+    removeSet(exerciseId, setID){
+    },
+
+
 
 };
