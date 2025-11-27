@@ -5,6 +5,10 @@
 // Varje övning innehåller en lista av set (sets) med reps och vikt för varje set.
 // Övningarna hämtas från wger APIn
 // Försökt göra så tydliga funktionskommentarer som möjligt.
+//TODO: FLytta ut upprepade CBs
+//TODO: Implementera unika ID funktioner, datum
+//TODO: Felhantering//olika edge cases??
+//TODO: API grejer
 
 export const model = {
 
@@ -84,6 +88,13 @@ export const model = {
         this.currentWorkout.exercises = this.currentWorkout.exercises.filter(exerciseFilterCB);
     },
 
+    
+    /**
+     * Creates a set object with reps and weight set to 0 if not provided
+     * @param {*} reps 
+     * @param {*} weight 
+     * @returns 
+     */
     createSet(reps, weight){
         return {
             setID: null, //generate a unique set ID, probably same as index for each exercise, might be unnecessary (TODO)
@@ -100,8 +111,8 @@ export const model = {
     addSet(exerciseId, reps, weight){
         const newSet = this.createSet(reps, weight);
 
-        function findExerciseCB(ex){
-            return ex.exerciseId === exerciseId;
+        function findExerciseCB(exercise){
+            return exercise.exerciseId === exerciseId;
         }
         
         const exercise = this.currentWorkout.exercises.find(findExerciseCB);
@@ -110,11 +121,44 @@ export const model = {
         };
     },
 
-    
+    /**
+     * Changes the number of repetitions for a set in an exercise in the workout
+     * @param {*} exerciseId The ID of the exercise to change the set for
+     * @param {*} setID The ID of the set to change
+     * @param {*} reps The new number of repetitions
+     */
     changeReps(exerciseId, setID, reps){
+        function findExerciseCB(exercise){
+            return exercise.exerciseId === exerciseId;
+        }
+        const exercise = this.currentWorkout.exercises.find(findExerciseCB);
+        if (!exercise) return;
+        function findSetCB(set){
+            return set.setID === setID;
+        }
+        const set = exercise.sets.find(findSetCB);
+        if (!set) return;
+        set.reps = reps;
     },
 
+    /**
+     * Changes the weight for a set in an exercise in the workout
+     * @param {*} exerciseId The ID of the exercise to change the set for
+     * @param {*} setID The ID of the set to change
+     * @param {*} weight The new weight
+     */
     changeWeight(exerciseId, setID, weight){
+        function findExerciseCB(exercise){
+            return exercise.exerciseId === exerciseId;
+        }
+        const exercise = this.currentWorkout.exercises.find(findExerciseCB);
+        if (!exercise) return;
+        function findSetCB(set){
+            return set.setID === setID;
+        }
+        const set = exercise.sets.find(findSetCB);
+        if (!set) return;
+        set.weight = weight;
     },
 
     /**
@@ -124,6 +168,16 @@ export const model = {
      * @returns 
      */
     removeSet(exerciseId, setID){
+        function findExerciseCB(exercise){
+            return exercise.exerciseId === exerciseId;
+        }
+        const exercise = this.currentWorkout.exercises.find(findExerciseCB);
+        if (!exercise) return;
+
+        function filterSetCB(set){
+            return set.setID !== setID;
+        }
+        exercise.sets = exercise.sets.filter(filterSetCB);
     },
 
 
