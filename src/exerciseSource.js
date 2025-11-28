@@ -4,6 +4,7 @@
 //eller filtrera på t.ex primär muskelgrupp och få en lista på övningar som matchar
 
 
+
 import { API_URL, API_KEY } from './apiConfig.js';
 
 /**
@@ -18,16 +19,12 @@ import { API_URL, API_KEY } from './apiConfig.js';
  * or: https://wger.de/api/v2/schema/redoc#tag/exerciseinfo need to check which one
  */
 export function searchExercises(searchParams) {
-    const params = new URLSearchParams(searchParams);
-    const endpoint = "/api/v2/exercise";
-    const url = API_URL + endpoint + "?" + params.toString();
+
 }
 
  /**
-  * A string based search for exercises
+  * A string based search for exercises, maybe unecessary
   * @param {*} searchParams 
   */
-export function(searchParams){
-    const params = new URLSearchParams(searchParams);
-
+export function stringSearch(searchParams){
 }
