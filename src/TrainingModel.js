@@ -24,7 +24,8 @@ export const model = {
     searchParams: {},
 
     /**
-     * 
+     * @author marcwes
+     * Performs a search for exercises based on the current search parameters
      * @param {*} params 
      * @returns 
      */
@@ -34,6 +35,7 @@ export const model = {
     },
 
     /**
+     * @author marcwes
      * Sets the search string for filtering exercises
      * @param {*} string A string to search for in exercise names
      */
@@ -42,6 +44,7 @@ export const model = {
     },
 
     /**
+     * @author marcwes
      * Sets the search category for filtering exercises
      * @param {*} category An integer representing the category to filter by
      * eg: setSearchCategory(CATEGORIES.ARMS);
@@ -51,6 +54,7 @@ export const model = {
     },
 
     /**
+     * @author marcwes
      * Filters exercises by equipment used - eg: setSearchEquipment(EQUIPMENT.BODYWEIGHT);
      * @param {*} equipment 
      */
@@ -60,6 +64,7 @@ export const model = {
 
     
     /**
+     * @author marcwes
      * Creates a new empty workout and sets it as the current workout
      * @returns
      */
@@ -74,7 +79,10 @@ export const model = {
         
         const workout = {
             id: this.generateWorkoutID(),
-            date: this.setDate(),
+            dateStarted: this.setDate(),
+            dateCompleted: null,
+            timeStarted: this.setTime(),
+            timeCompleted: null,
             name: generateWorkoutName(),
             exercises: [],
             isCompleted: false
@@ -85,14 +93,25 @@ export const model = {
 
 
     /**
+     * @author marcwes
      * Generates the days date
      */
     setDate(){
         return "2025-11-27"; //placeholder
     },
 
+    /**
+     * @author marcwes
+     * Generates the current time
+     * @returns 
+     */
+    setTime(){
+        return "12:00"; //placeholder
+    },
+
 
     /**
+     * @author marcwes
      * Generates a ID for a workout that is unique (Need to check firebase for existing IDs???)
      */
     generateWorkoutID(){
@@ -100,9 +119,10 @@ export const model = {
     },
 
      /**
+     * @author marcwes
      * Creates a exercise object for the current workout
      * @param {*} exercise an exercise object from the API
-     * @returns 
+     * @returns An exercise object for the workout containing id, name and empty sets array
      */
     createExerciseInWorkout(exercise){
         return {
@@ -113,6 +133,7 @@ export const model = {
     },
 
     /**
+     * @author marcwes
      * Add an exercise to the current workout
      * @param {} exercise An exercise object from the API
      */
@@ -123,6 +144,7 @@ export const model = {
 
 
     /**
+     * @author marcwes
      * Remove an exercise from the current workout
      * @param {} exerciseId 
      */
@@ -135,10 +157,12 @@ export const model = {
 
     
     /**
+     * @author marcwes
+     * TODO: add unique setID generation
      * Creates a set object with reps and weight set to 0 if not provided
      * @param {*} reps 
      * @param {*} weight 
-     * @returns 
+     * @returns A set object with setID, reps and weight
      */
     createSet(reps, weight){
         return {
@@ -149,6 +173,7 @@ export const model = {
     },
 
     /**
+     * @author marcwes
      * Adds a set of a desired number of repetitions and weight to an exercise in the workout
      * @param {*} reps 
      * @param {*} weight 
@@ -167,6 +192,7 @@ export const model = {
     },
 
     /**
+     * @author marcwes
      * Changes the number of repetitions for a set in an exercise in the workout
      * @param {*} exerciseId The ID of the exercise to change the set for
      * @param {*} setID The ID of the set to change
@@ -187,6 +213,7 @@ export const model = {
     },
 
     /**
+     * @author marcwes
      * Changes the weight for a set in an exercise in the workout
      * @param {*} exerciseId The ID of the exercise to change the set for
      * @param {*} setID The ID of the set to change
@@ -207,6 +234,7 @@ export const model = {
     },
 
     /**
+     * @author marcwes
      * Removes a set from an exercise in the workout
      * @param {*} exerciseId 
      * @param {*} setID 
@@ -223,6 +251,41 @@ export const model = {
             return set.setID !== setID;
         }
         exercise.sets = exercise.sets.filter(filterSetCB);
+    },
+
+    /**
+     * @author marcwes
+     * Marks the current workout as completed
+     * and sets the completion date and time
+     * 
+     * TODO: Spara till firebase
+     */
+    completeWorkout(){
+        if(this.currentWorkout){
+            this.currentWorkout.isCompleted = true;
+            this.currentWorkout.dateCompleted = this.setDate();
+            this.currentWorkout.timeCompleted = this.setTime();
+        }
+
+        //TODO: SPARA TILL FIREBASE
+    },
+
+    /**
+     * @author marcwes
+     * Loads a workout from storage by its ID, sets it as the current workout
+     * @param {} workoutID ID of the workout to load
+     */
+    loadWorkout(workoutID){
+        //TODO: Hämta en workout med workoutID från firebase och sätt som currentWorkout
+    },
+
+    /**
+     * @author marcwes
+     * Removes a workout from storage by its ID
+     * @param {*} workoutID 
+     */
+    removeWorkout(workoutID){
+        //TODO: Ta bort en workout med workoutID från firebase
     },
 
 

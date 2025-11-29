@@ -15,6 +15,7 @@
 import { API_URL, API_KEY } from './apiConfig.js';
 
 /**
+ * @author marcwes
  * https://wger.de/api/v2/schema/redoc#tag/exerciseinfo/operation/exerciseinfo_list
  * Fetches a list of all matching exercises from the wger API
  * @param {*} searchParams: {
@@ -33,6 +34,9 @@ export function searchExercises(searchParams) {
     const url = API_URL + endpoint + "?" + params;
 
     function jsonACB(response) {
+        if (!response.ok) {
+            throw new Error(response.statusText);
+        }
         return response.json();
     }
 
@@ -46,6 +50,7 @@ export function searchExercises(searchParams) {
 }
 
 /**
+ * @author marcwes
  * Retrieves a specific exercise by its ID from the wger API
  * @param {*} exerciseID 
  * @returns A promise that resolves to an exercise object
@@ -56,8 +61,24 @@ export function getExerciseByID(exerciseID){
     const url = API_URL + endpoint + exerciseID + "/";
 
     function jsonACB(response) {
+        if (!response.ok) {
+            throw new Error(response.statusText);
+        }
         return response.json();
     }
     return fetch(url, {headers: 
         { "Authorization": API_KEY }}).then(jsonACB);
+}
+
+/**
+ * @author marcwes
+ * Gets the first image URL of an exercise, if available
+ * @param {*} exercise Ett
+ * @returns The URL of the first image or undefined if no images are available
+ */
+export function getExerciseImage(exercise){
+    if(exercise.images && exercise.images.length > 0){
+        return exercise.images[0].image;
+    }
+    return null; // TODO: returnera en placeholder bild istället
 }
