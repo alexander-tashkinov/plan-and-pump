@@ -12,8 +12,9 @@
 //TODO: doSearch()
 //TODO: Hantera promisestate.
 
-import { MUSCLE_GROUPS } from "./muscleConstants";
-import { CATEGORIES } from "./categoryConstants.js";
+import { MUSCLE_GROUPS } from "./constants/muscleConstants.js";
+import { CATEGORIES } from "./constants/categoryConstants.js";
+import { EQUIPMENT } from "./constants/equipmentConstant.js";
 import { searchExercises, getExerciseByID } from "./exerciseSource.js";
 import { resolvePromise } from "./resolvePromise.js";
 
@@ -22,8 +23,14 @@ export const model = {
     currentWorkout: null,
     searchParams: {},
 
+    /**
+     * 
+     * @param {*} params 
+     * @returns 
+     */
     doSearch(params){
-        //TODO: Implementera
+        let promise = searchExercises(params);
+        return resolvePromise(promise); //TODO: implement resolvePromise
     },
 
     /**
@@ -41,6 +48,14 @@ export const model = {
      */
     setSearchCategory(category){
         this.searchParams.category = category;
+    },
+
+    /**
+     * Filters exercises by equipment used - eg: setSearchEquipment(EQUIPMENT.BODYWEIGHT);
+     * @param {*} equipment 
+     */
+    setSearchEquipment(equipment){
+        this.searchParams.equipment = equipment;
     },
 
     

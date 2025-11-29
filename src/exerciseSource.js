@@ -49,6 +49,7 @@ export function searchExercises(searchParams) {
  * Retrieves a specific exercise by its ID from the wger API
  * @param {*} exerciseID 
  * @returns A promise that resolves to an exercise object
+ * https://wger.de/api/v2/exerciseinfo/57/ : example of response
  */
 export function getExerciseByID(exerciseID){
     const endpoint = "/api/v2/exerciseinfo/";
