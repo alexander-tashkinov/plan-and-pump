@@ -8,11 +8,41 @@
 //TODO: FLytta ut upprepade CBs
 //TODO: Implementera unika ID funktioner, datum
 //TODO: Felhantering//olika edge cases??
-//TODO: API grejer
+//TODO: API grejer -- FIXAT
+//TODO: doSearch()
+//TODO: Hantera promisestate.
+
+import { MUSCLE_GROUPS } from "./muscleConstants";
+import { CATEGORIES } from "./categoryConstants.js";
+import { searchExercises, getExerciseByID } from "./exerciseSource.js";
+import { resolvePromise } from "./resolvePromise.js";
 
 export const model = {
 
     currentWorkout: null,
+    searchParams: {},
+
+    doSearch(params){
+        //TODO: Implementera
+    },
+
+    /**
+     * Sets the search string for filtering exercises
+     * @param {*} string A string to search for in exercise names
+     */
+    setSearchString(string){
+        this.searchParams.name__search = string;
+    },
+
+    /**
+     * Sets the search category for filtering exercises
+     * @param {*} category An integer representing the category to filter by
+     * eg: setSearchCategory(CATEGORIES.ARMS);
+     */
+    setSearchCategory(category){
+        this.searchParams.category = category;
+    },
+
     
     /**
      * Creates a new empty workout and sets it as the current workout
