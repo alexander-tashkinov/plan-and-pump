@@ -1,0 +1,45 @@
+//id.js
+
+/**
+ * @author marcwes
+* Generates a name for the workout based on the exercises
+* eg. "Tuesday: Legs and core" or "Thursday: Shoulder and arms"
+*/
+export function generateWorkoutName(workout){
+    if(!workout || !workout.exercises) return;
+
+    const dateObj = new Date();
+    const day = dateObj.toLocaleDateString('en-US', { weekday: 'long' });
+
+    function addCategoryCB(exercise){
+        if(exercise.category){
+            uniqueCategories.add(exercise.category);
+        }
+    }
+
+    const uniqueCategories = new Set();
+    workout.exercises.forEach(addCategoryCB);
+
+    function categoriesToString(categorySet){
+        let categoryArray = Array.from(categorySet);
+        if(categoryArray.length === 0) return "Workout";
+        if(categoryArray.length === 1) return categoryArray[0];
+        if(categoryArray.length === 2) return categoryArray[0] + " and " + categoryArray[1];
+        if(categoryArray.length > 2) return categoryArray[0] + ", " + categoryArray[1] + " and " + categoryArray[2];
+    }
+
+    const categoryString = categoriesToString(uniqueCategories);
+    const workoutName = day + ": " + categoryString;
+    return workoutName;
+};
+
+/**
+* @author marcwes
+* Generates a unique workout ID.
+* TODO: implement, needs to be unique across all workouts, for now timestamp.
+* @returns integer
+*/
+export function generateWorkoutID(){
+    const timestamp = Date.now();
+    return timestamp;
+};

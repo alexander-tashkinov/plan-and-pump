@@ -74,7 +74,7 @@ export function getExerciseByID(exerciseID){
  * @author marcwes
  * Gets the first image URL of an exercise, if available
  * @param {*} exercise Ett
- * @returns The URL of the first image or undefined if no images are available
+ * @returns The URL of the first image or null if no images are available
  */
 export function getExerciseImage(exercise){
     if(exercise.images && exercise.images.length > 0){
