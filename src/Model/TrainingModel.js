@@ -9,17 +9,18 @@
 //TODO: doSearch()
 //TODO: Hantera promisestate.
 
-import { setDate, setTime } from "./utils/dateTime.js";
-import { generateWorkoutName, generateWorkoutID } from "./utils/idsAndNaming.js";
-import { searchExercises, getExerciseByID } from "./exerciseSource.js";
-import { resolvePromise } from "./resolvePromise.js";
+import { setDate, setTime } from "../utils/dateTime.js";
+import { generateSetID, resetSetIDCounter } from "../utils/idsAndNaming.js";
+import { generateWorkoutName, generateWorkoutID } from "../utils/idsAndNaming.js";
+import { searchExercises, getExerciseByID } from "../API/exerciseSource.js";
+import { resolvePromise } from "../resolvePromise.js";
+
 
 export const model = {
 
     currentWorkout: null,
     searchParams: {},
-    setCounter: 0,
-    searchPromiseState: null,
+    searchPromiseState: {},
 
     /**
      * @author marcwes
@@ -29,7 +30,7 @@ export const model = {
      */
     doSearch(params){
         let promise = searchExercises(params);
-        return resolvePromise(promise); //TODO: implement resolvePromise
+        return resolvePromise(promise, this.searchPromiseState);
     },
 
     /**
@@ -128,11 +129,6 @@ export const model = {
      * @returns A set object with setID(1,2,3,...,n), reps and weight
      */
     createSet(reps, weight){
-        function generateSetID(){
-            this.setCounter += 1;
-            return this.setCounter;
-        }
-
         return {
             setID: generateSetID(),
             reps: reps ?? 0,
@@ -235,12 +231,12 @@ export const model = {
      * TODO: Spara till firebase
      */
     completeWorkout(){
-        if(this.currentWorkout){
+        if(this.currentWorkout && !this.currentWorkout.isCompleted){
             this.currentWorkout.isCompleted = true;
             this.currentWorkout.dateCompleted = setDate();
             this.currentWorkout.timeCompleted = setTime();
             this.currentWorkout.name = generateWorkoutName(this.currentWorkout);
-            this.setCounter = 0;
+            resetSetIDCounter();
         }
 
         //TODO: saveWorkoutToFirebase();
@@ -266,4 +262,5 @@ export const model = {
         // this.currentWorkout = null;
         // removeWorkoutFromFirebase(workoutID);
     },
+
 };

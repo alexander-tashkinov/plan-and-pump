@@ -43,3 +43,15 @@ export function generateWorkoutID(){
     const timestamp = Date.now();
     return timestamp;
 };
+
+
+let setCounter = 0;
+
+export function generateSetID(){
+    setCounter += 1;
+    return setCounter;
+};
+
+export function resetSetIDCounter(){
+    setCounter = 0;
+}
