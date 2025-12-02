@@ -1,2 +1,0 @@
-//firebaseModel.js
-
