@@ -4,7 +4,7 @@
 // ex: setSearchEquipment(EQUIPMENT.BODYWEIGHT); för att filtrera på övningar som använder kroppsvikt
 
 export const EQUIPMENT = {
-    BODYWEIGHT: [7, 6],
+    BODYWEIGHT: 6,
     BARBELL: 1,
     DUMBBELL: 3,
     KETTLEBELL: 10,
