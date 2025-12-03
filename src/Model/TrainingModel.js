@@ -14,6 +14,7 @@ import { generateSetID, resetSetIDCounter } from "../utils/idsAndNaming.js";
 import { generateWorkoutName, generateWorkoutID } from "../utils/idsAndNaming.js";
 import { searchExercises, getExerciseByID } from "../API/exerciseSource.js";
 import { resolvePromise } from "../utils/resolvePromise.js";
+import { saveWorkoutToFirebase, getUserWorkouts, deleteWorkoutFromFirebase } from "../Firebase/FirestoreModel.js";
 
 
 export const model = {
@@ -21,6 +22,7 @@ export const model = {
     currentWorkout: null,
     searchParams: {},
     searchPromiseState: {},
+    currentUserId: 1, // Temporary user ID for testing purposes
 
     /**
      * @author marcwes
@@ -226,8 +228,6 @@ export const model = {
      * Marks the current workout as completed
      * sets the completion date and time and generates a name for the workout
      * Resets the set counter to 0.
-     * 
-     * TODO: Spara till firebase
      */
     completeWorkout(){
         if(this.currentWorkout && !this.currentWorkout.isCompleted){
@@ -238,7 +238,7 @@ export const model = {
             resetSetIDCounter();
         }
 
-        //TODO: saveWorkoutToFirebase();
+        saveWorkoutToFirebase(this.currentUserId, this.currentWorkout);
     },
 
     /**
@@ -247,19 +247,21 @@ export const model = {
      * @param {} workoutID ID of the workout to load
      */
     loadWorkout(workoutID){
-        //TODO: Hämta en workout med workoutID från firebase och sätt som currentWorkout
-        // this.currentWorkout = loadWorkoutFromFirebase(workoutID);
+        const workouts = getUserWorkouts(this.currentUserId);
+
+        function findWorkoutCB(workout){
+            return workout.id === workoutID;
+        }
+        this.currentWorkout = workouts.find(findWorkoutCB);
     },
 
     /**
      * @author marcwes
-     * Removes a workout from storage by its ID
+     * Removes a workout from storage by its ID for the current user
      * @param {*} workoutID 
      */
     removeWorkout(workoutID){
-        //TODO: Ta bort en workout med workoutID från firebase
-        // this.currentWorkout = null;
-        // removeWorkoutFromFirebase(workoutID);
+        deleteWorkoutFromFirebase(this.currentUserId, workoutID);
     },
 
 };
