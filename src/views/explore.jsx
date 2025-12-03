@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { model } from "../Model/TrainingModel.js";
+import { searchExercises } from "../API/exerciseSource.js";
 
 export default function Explore() {
   const [results, setResults] = useState([]);
@@ -8,8 +8,7 @@ export default function Explore() {
 
   useEffect(() => {
     setLoading(true);
-    model
-      .doSearch({ limit: 10 })
+    searchExercises({ limit: 10 })
       .then((data) => {
         const shuffled = [...data].sort(() => 0.5 - Math.random());
         setResults(shuffled.slice(0, 10));
