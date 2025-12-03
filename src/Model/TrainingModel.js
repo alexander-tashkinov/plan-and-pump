@@ -13,7 +13,7 @@ import { setDate, setTime } from "../utils/dateTime.js";
 import { generateSetID, resetSetIDCounter } from "../utils/idsAndNaming.js";
 import { generateWorkoutName, generateWorkoutID } from "../utils/idsAndNaming.js";
 import { searchExercises, getExerciseByID } from "../API/exerciseSource.js";
-import { resolvePromise } from "../resolvePromise.js";
+import { resolvePromise } from "../utils/resolvePromise.js";
 
 
 export const model = {
@@ -202,7 +202,6 @@ export const model = {
      * Removes a set from an exercise in the workout
      * @param {*} exerciseId 
      * @param {*} setID 
-     * @returns 
      */
     removeSet(exerciseId, setID){
         function findExerciseCB(exercise){
