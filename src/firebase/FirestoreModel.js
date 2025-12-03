@@ -34,6 +34,8 @@ export const saveWorkoutToFirebase = async (userId, workout) => {
   }
 };
 
+
+// Fetch all workouts for a user
 export const getUserWorkouts = async (userId) => {
   try {
     const workoutsRef = collection(db, 'users', userId, 'workouts');
@@ -52,6 +54,8 @@ export const getUserWorkouts = async (userId) => {
   }
 };
 
+
+// Delete a workout by ID for a user
 export const deleteWorkoutFromFirebase = async (userId, workoutId) => {
   try {
     const workoutRef = doc(db, 'users', userId, 'workouts', workoutId);
@@ -63,7 +67,7 @@ export const deleteWorkoutFromFirebase = async (userId, workoutId) => {
   }
 };
 
-// User profile operations
+// User profile operations 
 export const saveUserProfile = async (userId, profileData) => {
   try {
     const userRef = doc(db, 'users', userId);
@@ -78,6 +82,8 @@ export const saveUserProfile = async (userId, profileData) => {
   }
 };
 
+
+// 
 export const getUserProfile = async (userId) => {
   try {
     const userRef = doc(db, 'users', userId);
