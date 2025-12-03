@@ -5,7 +5,7 @@ import { store } from "./state/store.js";
 import App from "./App.jsx";
 import { BrowserRouter } from "react-router-dom";
 
-
+import "./style.css"; 
 
 ReactDOM.createRoot(document.getElementById("root")).render(
   

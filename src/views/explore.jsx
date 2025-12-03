@@ -1,7 +1,14 @@
 export default function Expolre({ model }) {
 	return (
 		<div>
-			Explore
+			<input type="text" />
+			<input type="checkbox" />
+			<input type="checkbox" />
+			<input type="checkbox" />
+			<input type="checkbox" />
+			<input type="checkbox" />
+			<input type="checkbox" />
+			<input type="checkbox" />
 		</div>
 	);
 }

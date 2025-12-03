@@ -6,6 +6,8 @@ import { Routes, Route } from "react-router-dom";
 import { Home } from "./views/home.jsx";
 import Explore from "./views/explore.jsx";
 
+import HomePresenter from "./presenters/homePresenter.jsx";
+
 const App = () => {
   //const dispatch = useDispatch();
   //const user = useSelector((state) => state.user.user);
@@ -16,11 +18,10 @@ const App = () => {
 
   return (
     <div >
-      <h1>PlanPump</h1>
       {/* <p>{user ? `Signed in as ${user.email}` : "Not signed in"}</p> */}
 
       <Routes>
-        <Route path="/" element={<Home />} />
+        <Route path="/" element={<HomePresenter />} />
         <Route path="/explore" element={<Explore />} />
       </Routes>
     </div>
