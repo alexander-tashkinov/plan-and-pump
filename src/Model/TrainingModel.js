@@ -221,7 +221,8 @@ export const model = {
 
 //________________________ WORKOUT STORAGE METHODS ________________________
 
-//kanske borde finnas i någon firestoremodell??
+//DESSA SKA FLYTTAS TILL FIRESTOREMODEL.js
+
 
     /**
      * @author marcwes
