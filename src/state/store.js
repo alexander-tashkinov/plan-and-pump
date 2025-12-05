@@ -1,7 +1,7 @@
 import { configureStore } from '@reduxjs/toolkit';
-import exercisesReducer from './slices/exerciseSlice';
-import workoutReducer from './slices/workoutSlice';
-import userReducer from './slices/userSlice';
+import exercisesReducer from './slices/exerciseSlice.js';
+import workoutReducer from './slices/workoutSlice.js';
+import userReducer from './slices/userSlice.js';
 
 export const store = configureStore({
   reducer: {
