@@ -1,0 +1,19 @@
+@font-face {
+    font-family: "Boldye";
+    src: url("./assets/fonts/Boldye.ttf") format("truetype");
+    font-weight: 400;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: "Boldye";
+    src: url("./assets/fonts/Boldye.otf") format("opentype");
+    font-weight: 700;
+    font-style: normal;
+}
+
+@import "tailwindcss";
+
+@theme {
+  --font-boldye: "Boldye", sans-serif;
+}
