@@ -1,6 +1,7 @@
 // ReactRoot.jsx
 // Root component wiring presenters/views
 
+import "../style.css";
 import HomePresenter from "./homePresenter.jsx";
 import ExplorePresenter from "./explorePresenter.jsx";
 import { NavbarPresenter } from "./navbarPresenter.jsx";

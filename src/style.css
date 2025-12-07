@@ -17,3 +17,8 @@
 @theme {
   --font-boldye: "Boldye", sans-serif;
 }
+
+/* Use Boldye as the default font across the app */
+body {
+  font-family: var(--font-boldye);
+}
