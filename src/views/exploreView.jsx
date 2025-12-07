@@ -47,6 +47,25 @@ export default function ExploreView({
     );
   }
 
+  // Body-part filter buttons (icons are just placeholders; you can swap them for real images)
+  const bodyParts = [
+    { key: "arms", label: "Arms", icon: "💪" },
+    { key: "chest", label: "Chest", icon: "🧥" },
+    { key: "back", label: "Back", icon: "🧍" },
+    { key: "legs", label: "Legs", icon: "🦵" },
+    { key: "shoulders", label: "Shoulders", icon: "🤸" },
+    { key: "abs", label: "Abs", icon: "🧱" },
+    { key: "glutes", label: "Glutes", icon: "🩳" },
+  ];
+
+  function handleBodyPartClick(partKey) {
+    // Set the search query to the body-part keyword
+    const newQuery = partKey.charAt(0).toUpperCase() + partKey.slice(1);
+    onQueryChange && onQueryChange(newQuery);
+    // User can hit Enter to search, or you can auto-trigger:
+    // onSearch && onSearch();
+  }
+
   function renderResult(exercise) {
     const imageUrl = exercise?.images?.[0]?.image;
     const name = getEnglishName(exercise);
@@ -109,23 +128,48 @@ export default function ExploreView({
     );
   }
 
+  const lowerQuery = (query || "").toLowerCase();
+
   return (
-    <div className="p-4 space-y-4">
-      <form onSubmit={handleSubmit} className="flex gap-2">
-        <input
-          type="text"
-          value={query}
-          onChange={handleQueryChange}
-          placeholder="Search exercises"
-          className="flex-1 border px-3 py-2 rounded"
-        />
-        <button
-          type="submit"
-          className="px-3 py-2 rounded bg-neutral-900 text-white"
-        >
-          Search
-        </button>
+    <div className="px-8 py-10 space-y-6">
+      {/* Search bar */}
+      <form onSubmit={handleSubmit} className="flex justify-center">
+        <div className="relative w-full max-w-3xl">
+          <span className="absolute left-4 top-1/2 -translate-y-1/2 text-neutral-400">
+            🔍
+          </span>
+          <input
+            type="text"
+            value={query}
+            onChange={handleQueryChange}
+            placeholder="Search exercises"
+            className="w-full rounded-xl bg-neutral-700/80 text-white placeholder:text-neutral-400 pl-10 pr-4 py-3 outline-none focus:ring-2 focus:ring-yellow-500"
+          />
+        </div>
       </form>
+
+      {/* Body-part filter buttons */}
+      <div className="flex flex-wrap gap-3 justify-center">
+        {bodyParts.map((part) => {
+          const isActive = lowerQuery.includes(part.key);
+          const baseClasses =
+            "flex flex-col items-center justify-center w-20 h-20 rounded-md border text-xs font-semibold cursor-pointer transition";
+          const activeClasses = isActive
+            ? "bg-yellow-400 border-yellow-400 text-black"
+            : "bg-white border-black text-black hover:bg-neutral-100";
+          return (
+            <button
+              type="button"
+              key={part.key}
+              onClick={() => handleBodyPartClick(part.key)}
+              className={`${baseClasses} ${activeClasses}`}
+            >
+              <span className="text-2xl mb-1">{part.icon}</span>
+              <span>{part.label}</span>
+            </button>
+          );
+        })}
+      </div>
 
       {isLoading && <div>Loading exercises.</div>}
       {error && <div>Error: {error}</div>}
