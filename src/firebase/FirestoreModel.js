@@ -8,7 +8,10 @@ import {
   query,
   orderBy,
 } from 'firebase/firestore';
+
 import { db } from './firebase.js';
+import { setDate, setTime } from '../utils/dateTime.js';
+import { generateWorkoutName } from '../utils/idsAndNaming.js';
 
 // Workouts collection operations
 export const saveWorkoutToFirebase = async (userId, workout) => {
@@ -49,6 +52,20 @@ export const getUserWorkouts = async (userId) => {
   }
 };
 
+export const getWorkoutById = async (userId, workoutId) => {
+  try {
+    if (!userId) throw new Error('Cannot fetch workout without userId');
+    if (!workoutId) throw new Error('Workout id missing');
+    const workoutRef = doc(db, 'users', userId, 'workouts', workoutId);
+    const snap = await getDoc(workoutRef);
+    if (!snap.exists()) return { success: true, data: null };
+    return { success: true, data: { id: snap.id, ...snap.data() } };
+  } catch (error) {
+    console.error('Error fetching workout by id:', error);
+    return { success: false, error: error.message };
+  }
+};
+
 export const deleteWorkoutFromFirebase = async (userId, workoutId) => {
   try {
     if (!userId) throw new Error('Cannot delete workout without userId');
@@ -60,6 +77,29 @@ export const deleteWorkoutFromFirebase = async (userId, workoutId) => {
     console.error('Error deleting workout:', error);
     return { success: false, error: error.message };
   }
+};
+
+// Domain-aware helpers
+export const completeWorkoutForUser = async (userId, workout) => {
+  if (!userId) throw new Error('Cannot complete workout without userId');
+  if (!workout?.id) throw new Error('Workout is missing an id');
+  const completed = {
+    ...workout,
+    isCompleted: true,
+    dateCompleted: setDate(),
+    timeCompleted: setTime(),
+    name: workout.name || generateWorkoutName(workout),
+    updatedAt: new Date().toISOString(),
+  };
+  return saveWorkoutToFirebase(userId, completed);
+};
+
+export const loadWorkoutForUser = (userId, workoutId) => {
+  return getWorkoutById(userId, workoutId);
+};
+
+export const removeWorkoutForUser = (userId, workoutId) => {
+  return deleteWorkoutFromFirebase(userId, workoutId);
 };
 
 // User profile operations
