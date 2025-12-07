@@ -1,14 +1,19 @@
-//ReactRoot.jsx
-//Appens rot-komponent, Views och presenters får data från denna komponent
+// ReactRoot.jsx
+// Root component wiring presenters/views
 
+import HomePresenter from "./homePresenter.jsx";
+import ExplorePresenter from "./explorePresenter.jsx";
+import { NavbarPresenter } from "./navbarPresenter.jsx";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
 
-export  const ReactRoot = (
-    function ReactRoot(props){
-        const model = props.model;
-        return (
-            <div>
-                <h1>Plan & Pump</h1>
-            </div>
-        )
-    }
-)
+export const ReactRoot = function ReactRoot({ model }) {
+  return (
+    <BrowserRouter>
+      <NavbarPresenter />
+      <Routes>
+        <Route path="/" element={<HomePresenter model={model} />} />
+        <Route path="/explore" element={<ExplorePresenter />} />
+      </Routes>
+    </BrowserRouter>
+  );
+};
