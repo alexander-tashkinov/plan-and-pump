@@ -4,6 +4,8 @@
 import "../style.css";
 import HomePresenter from "./homePresenter.jsx";
 import ExplorePresenter from "./explorePresenter.jsx";
+import PlansPresenter from "./plansPresenter.jsx";
+import ProfilePresenter from "./profilePresenter.jsx";
 import { NavbarPresenter } from "./navbarPresenter.jsx";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 
@@ -14,6 +16,8 @@ export const ReactRoot = function ReactRoot({ model }) {
       <Routes>
         <Route path="/" element={<HomePresenter model={model} />} />
         <Route path="/explore" element={<ExplorePresenter />} />
+        <Route path="/plans" element={<PlansPresenter />} />
+        <Route path="/profile" element={<ProfilePresenter />} />
       </Routes>
     </BrowserRouter>
   );
