@@ -30,11 +30,12 @@
 
 
 import { model } from "./TrainingModel";
-//import { firestoreModel } from "../Firebase/FirestoreModel.js";
-//import { firebaseAuthModel } from "../Firebase/firebaseAuthModel.js";
+import { authentication } from "./AuthModel";
+import { firebase } from "./UserDataModel";
+
 
 export const appModel = {
     training: model,
-    firebase: null, //FirestoreModel.js
-    authentication : null, //FirebaseAuth.js
+    firebase: firebase,
+    authentication : authentication
 }
