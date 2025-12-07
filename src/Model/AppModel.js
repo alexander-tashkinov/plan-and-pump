@@ -4,7 +4,9 @@
 // vad som ska sparas när något i modellerna ändras.
 
 //kräver att firebase och authentication läggs till här också och 
-// görs om till konstaner
+// görs om till konstanter istället för en samling funktioner.
+// Detta för att kunna hålla koll på t.ex userId (fbAuth) eller 
+// en lista med hämtade workouts (firestoreModel) 
 
 //Vid tex inloggning från vyn:
 //Denna AppModel tillhandahålls till root som props
@@ -15,6 +17,8 @@
 // Vid tryck på lägg till övning i vyn:
 // Anropas en funktion i presentern som anropar 
 // props.training.addExerciseToCurrentWorkout(exercise)
+
+//Mackan
 
 
 
