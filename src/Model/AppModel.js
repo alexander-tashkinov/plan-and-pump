@@ -3,6 +3,13 @@
 // sedan skickas till Persistence. Via reaktioner kan vi sedan styra
 // vad som ska sparas när något i modellerna ändras.
 
+//Exempel spara träningspass:
+//Användare trycker på "complete workout" i vyn
+// Presenter anropar model.training.completeWorkout()
+// workout.isCompleted sätts till true
+// I persistence: checkCompletedWorkoutACB kontrollerar isCompleted
+// saveWorkoutACB anropar firebase.saveWorkoutToFirestore(workout//data to save)
+
 //kräver att firebase och authentication läggs till här också och 
 // görs om till konstanter istället för en samling funktioner.
 // Detta för att kunna hålla koll på t.ex userId (fbAuth) eller 
