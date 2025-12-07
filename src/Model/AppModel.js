@@ -3,10 +3,27 @@
 // sedan skickas till Persistence. Via reaktioner kan vi sedan styra
 // vad som ska sparas när något i modellerna ändras.
 
+//kräver att firebase och authentication läggs till här också och 
+// görs om till konstaner
+
+//Vid tex inloggning från vyn:
+//Denna AppModel tillhandahålls till root som props
+//Vid Tryck på login i vyn anropas en funktion i presenter som
+//anropar props.authentication.login(email,password) (eller liknande).
+
+//Vid tex tillagd övning i träningspasset:
+// Vid tryck på lägg till övning i vyn:
+// Anropas en funktion i presentern som anropar 
+// props.training.addExerciseToCurrentWorkout(exercise)
+
+
+
 import { model } from "./TrainingModel";
+//import { firestoreModel } from "../Firebase/FirestoreModel.js";
+//import { firebaseAuthModel } from "../Firebase/firebaseAuthModel.js";
 
 export const appModel = {
     training: model,
-    firebase: null,
-    authentication : null,
+    firebase: null, //FirestoreModel.js
+    authentication : null, //FirebaseAuth.js
 }
