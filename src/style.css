@@ -20,5 +20,6 @@
 
 /* Use Boldye as the default font across the app */
 body {
+  @apply min-h-screen bg-gradient-to-r from-neutral-900 to-neutral-800;
   font-family: var(--font-boldye);
 }

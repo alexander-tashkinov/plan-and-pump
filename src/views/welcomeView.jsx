@@ -4,7 +4,7 @@
 
 export function WelcomeView(props) {
 	return (
-		<div className="min-h-screen bg-gradient-to-br from-neutral-900 to-neutral-800 flex items-center justify-center">
+		<div className="min-h-screen flex items-center justify-center">
 			<div className="text-center">
 				<h1 className="text-5xl font-bold text-white mb-2">
 					Plan <span className="text-yellow-400">&</span> Pump
