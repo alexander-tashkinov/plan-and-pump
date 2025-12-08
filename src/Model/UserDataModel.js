@@ -14,5 +14,6 @@ import {getUserProfile,
 export const firebase = {
     workouts: [], //Hämtade workouts från en användare sparas här
     userProfile: {}, //Hämtad användarprofil (borde ske på reaction)
+    userLoggedin: false, //lägg 
     
 }

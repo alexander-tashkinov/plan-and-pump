@@ -25,6 +25,7 @@ export const initAuthListener = (onChange, onError) =>
     auth,
     (fbUser) => onChange(formatUser(fbUser)),
     onError
+    //sätt isLoggedin = true; för conditional rendering
   );
 
 // createUserWithEmailAndPassword(auth, email, password).then(...).catch(...)

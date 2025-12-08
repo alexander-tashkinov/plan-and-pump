@@ -56,7 +56,7 @@ function getDescriptionSnippet(exercise) {
 }
 
 function mapExerciseToViewModelACB(exercise) {
-  const name = getEnglishName(exercise);
+  const name = getEnglishName(exercise); //Should be in utils
   return {
     id: exercise?.id ?? exercise?.pk ?? name,
     name,
@@ -71,7 +71,7 @@ const ExplorePresenter = observer(function ExploreRender(props) {
   const promiseState = model.searchPromiseState || {};
 
   function runSearchACB(base, filters) {
-    // TEMPORARY: this search trigger/param assembly should sit in the model
+    // TEMPORARY: this search trigger/param assembly should sit in the model 
     const searchText = base ?? model.searchParams?.name__search ?? "";
     const activeFilters = filters ?? model.searchParams?.filters ?? [];
     const combinedQuery = buildCombinedQuery(searchText, activeFilters);
