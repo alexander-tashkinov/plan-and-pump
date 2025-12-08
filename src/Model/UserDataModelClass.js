@@ -1,5 +1,6 @@
-//Flyttar in funktionerna i FirestoreModel.js hit för att göra dem observable + kunna lägga till dem i Appmodel
-
+//Flyttar in funktionerna i FirestoreModel.js hit för att göra 
+// dem observable + kunna lägga till dem i Appmodel
+// Alex har skrivit metoderna
 import { makeAutoObservable } from "mobx"
 import {
   collection,
@@ -11,7 +12,7 @@ import {
   query,
   orderBy,
 } from 'firebase/firestore';
-import { data } from "autoprefixer";
+import { db } from "../firebase/firebase";
 
 
 export class UserDataModel{
@@ -72,12 +73,14 @@ export class UserDataModel{
         this.userWorkouts = workouts;
         this.loading = false;
 
-        return{success: true, data: payload};
+        return{success: true, data: workouts};
 
       } catch (error) {
         console.error('Error fetching workouts:', error);
         this.setErrorMessage(error.message);
         return { success: false, error: error.message };
+      } finally {
+        this.loading = false;
       }
     };
 
@@ -126,7 +129,7 @@ export class UserDataModel{
         const docSnap = await getDoc(userRef);
     
         if (docSnap.exists()) {
-          const data = docSnap.data;
+          const data = docSnap.data();
           this.userProfile = data;
           return {success: true, data};
         }

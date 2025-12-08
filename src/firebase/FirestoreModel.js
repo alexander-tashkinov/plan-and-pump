@@ -1,3 +1,7 @@
+//När alla funktioner i modellen fungerar kan denna fil raderas. 
+//Dessa funktioner är nu metoder i UserDataModelClass.js
+
+
 import {
   collection,
   doc,
