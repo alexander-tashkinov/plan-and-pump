@@ -13,7 +13,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 export const ReactRoot = function ReactRoot({ model }) {
   return (
     <BrowserRouter>
-      <NavbarPresenter />
+      <NavbarPresenter model = {model}/>
       <Routes>
         <Route path="/" element={<HomePresenter model={model} />} />
         <Route path="/explore" element={<ExplorePresenter model = { model } />} />

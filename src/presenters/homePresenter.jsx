@@ -12,7 +12,7 @@ const HomePresenter = (props) => {
   const { model } = props;
 
   function userLoggedInACB() {
-    return loggedIn; // Replace with actual authentication logic
+    return model.firebase.isLoggedIn; //Checks UsrDataMC.js if user is logged in
   }
 
   function joinNowACB() {
