@@ -22,6 +22,10 @@ export const EditWorkoutPresenter = observer(function EditWorkoutRender({model})
         trainingModel.changeWeight(exerciseId, setID, weight);
     }
 
+    function onRemoveExercise(exerciseId) {
+        trainingModel.removeExercise(exerciseId);
+    }
+
     function onCompleteWorkoutACB() {
         trainingModel.completeWorkout();
     }
@@ -35,9 +39,7 @@ export const EditWorkoutPresenter = observer(function EditWorkoutRender({model})
                 onRemoveSet={onRemoveSetACB}
                 onChangeReps={onChangeRepsACB}
                 onChangeWeight={onChangeWeightACB}
+                onRemoveExercise={onRemoveExerciseACB}
                 onCompleteWorkout={onCompleteWorkoutACB}
                 />); */
-
-
-
 })
