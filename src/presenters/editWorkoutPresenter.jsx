@@ -1,5 +1,17 @@
 //editWorkoutPresenter.jsx
 
+//Påbörjad presenter för en vy där man kan se de övningar man lagt till från
+// exploreView
+
+// Vyn borde nog vara en lista av de tillagda övningarna enligt:
+// "Namn på övning" ------------------ "X" (ta bort knapp)
+//  "1."          "0kg"           "0 reps"
+//  "2."          "0kg"           "0 reps"
+// "Namn på övning 2" .... osv
+
+// "Finish Workout" --> knapp som sparar passet
+
+// Har lagt till den i router som "/edit"
 import { observer } from "mobx-react-lite";
 
 export const EditWorkoutPresenter = observer(function EditWorkoutRender({model}){
@@ -31,9 +43,9 @@ export const EditWorkoutPresenter = observer(function EditWorkoutRender({model})
     }
 
 
+//Avkommentera när vyn för edit är skapad
 
-
-    return /* ( <EditWorkoutView
+    return /* ( <EditWorkoutView 
                 workout = {workout}
                 onAddSet = {onAddSetACB}
                 onRemoveSet={onRemoveSetACB}
