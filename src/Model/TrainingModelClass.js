@@ -15,6 +15,11 @@ export class TrainingModel {
         makeAutoObservable(this);
     }
 
+    setWorkout(workout){
+        if(!workout) return;
+        this.currentWorkout = workout;
+    }
+
     doSearch(params) {
         let promise = searchExercises(params);
         return resolvePromise(promise, this.searchPromiseState);
