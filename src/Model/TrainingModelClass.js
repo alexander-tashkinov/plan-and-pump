@@ -1,0 +1,121 @@
+//
+import { makeAutoObservable } from "mobx";
+import { setDate, setTime } from "../utils/dateTime.js";
+import { generateSetID, resetSetIDCounter } from "../utils/idsAndNaming.js";
+import { generateWorkoutName, generateWorkoutID } from "../utils/idsAndNaming.js";
+import { searchExercises, getExerciseByID } from "../API/exerciseSource.js";
+import { resolvePromise } from "../utils/resolvePromise.js";
+
+export class TrainingModel {
+    currentWorkout = null;
+    searchParams = {};
+    searchPromiseState = {};
+
+    constructor() {
+        makeAutoObservable(this);
+    }
+
+    doSearch(params) {
+        let promise = searchExercises(params);
+        return resolvePromise(promise, this.searchPromiseState);
+    }
+
+    setSearchString(string) {
+        this.searchParams.name__search = string;
+    }
+
+    setSearchCategory(category) {
+        this.searchParams.category = category;
+    }
+
+    setSearchEquipment(equipment) {
+        this.searchParams.equipment = equipment;
+    }
+
+    createEmptyWorkout() {
+        const workout = {
+            id: generateWorkoutID(),
+            dateStarted: setDate(),
+            dateCompleted: null,
+            timeStarted: setTime(),
+            timeCompleted: null,
+            name: null,
+            exercises: [],
+            isCompleted: false
+        };
+
+        this.currentWorkout = workout;
+        return workout;
+    }
+
+    createExerciseInWorkout(exercise) {
+        return {
+            exerciseId: exercise.id,
+            exerciseName: exercise.name,
+            category: exercise.category.name,
+            sets: [],
+        };
+    }
+
+    addExercise(exercise) {
+        const newExercise = this.createExerciseInWorkout(exercise);
+        this.currentWorkout.exercises.push(newExercise);
+    }
+
+    removeExercise(exerciseId) {
+        this.currentWorkout.exercises =
+            this.currentWorkout.exercises.filter(ex => ex.exerciseId !== exerciseId);
+    }
+
+    createSet(reps, weight) {
+        return {
+            setID: generateSetID(),
+            reps: reps ?? 0,
+            weight: weight ?? 0,
+        };
+    }
+
+    addSet(exerciseId, reps, weight) {
+        const exercise = this.currentWorkout.exercises.find(ex => ex.exerciseId === exerciseId);
+        if (exercise) {
+            exercise.sets.push(this.createSet(reps, weight));
+        }
+    }
+
+    changeReps(exerciseId, setID, reps) {
+        const exercise = this.currentWorkout.exercises.find(ex => ex.exerciseId === exerciseId);
+        if (!exercise) return;
+
+        const set = exercise.sets.find(s => s.setID === setID);
+        if (!set) return;
+
+        set.reps = reps;
+    }
+
+    changeWeight(exerciseId, setID, weight) {
+        const exercise = this.currentWorkout.exercises.find(ex => ex.exerciseId === exerciseId);
+        if (!exercise) return;
+
+        const set = exercise.sets.find(s => s.setID === setID);
+        if (!set) return;
+
+        set.weight = weight;
+    }
+
+    removeSet(exerciseId, setID) {
+        const exercise = this.currentWorkout.exercises.find(ex => ex.exerciseId === exerciseId);
+        if (!exercise) return;
+
+        exercise.sets = exercise.sets.filter(s => s.setID !== setID);
+    }
+
+    completeWorkout() {
+        if (this.currentWorkout && !this.currentWorkout.isCompleted) {
+            this.currentWorkout.isCompleted = true;
+            this.currentWorkout.dateCompleted = setDate();
+            this.currentWorkout.timeCompleted = setTime();
+            this.currentWorkout.name = generateWorkoutName(this.currentWorkout);
+            resetSetIDCounter();
+        }
+    }
+}

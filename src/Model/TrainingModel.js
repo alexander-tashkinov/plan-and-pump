@@ -4,17 +4,14 @@
 // Planen är att ha ett objekt för själva träningspasset (workout) som innehåller en lista av övningar (exercises).
 // Varje övning innehåller en lista av set (sets) med reps och vikt för varje set.
 // Övningarna hämtas från wger APIn
-// Försökt göra så tydliga funktionskommentarer som möjligt.
-//TODO: Felhantering//olika edge cases??
-//TODO: doSearch()
-//TODO: Hantera promisestate.
+// Försökt göra så tydliga funktionskommentarer som möjligt.//https://jottup.com/reactjs/implement-mobx-in-react-best-practices
 
 import { setDate, setTime } from "../utils/dateTime.js";
 import { generateSetID, resetSetIDCounter } from "../utils/idsAndNaming.js";
 import { generateWorkoutName, generateWorkoutID } from "../utils/idsAndNaming.js";
 import { searchExercises, getExerciseByID } from "../API/exerciseSource.js";
 import { resolvePromise } from "../utils/resolvePromise.js";
-import { saveWorkoutToFirebase, getUserWorkouts, deleteWorkoutFromFirebase } from "../Firebase/FirestoreModel.js";
+
 
 
 export const model = {
@@ -22,7 +19,6 @@ export const model = {
     currentWorkout: null,
     searchParams: {},
     searchPromiseState: {},
-    currentUserId: 1, // Temporary user ID for testing purposes
 
     /**
      * @author marcwes
@@ -238,31 +234,7 @@ export const model = {
             this.currentWorkout.name = generateWorkoutName(this.currentWorkout);
             resetSetIDCounter();
         }
-
-        saveWorkoutToFirebase(this.currentUserId, this.currentWorkout);
     },
 
-    /**
-     * @author marcwes
-     * Loads a workout from storage by its ID, sets it as the current workout
-     * @param {} workoutID ID of the workout to load
-     */
-    loadWorkout(workoutID){
-        const workouts = getUserWorkouts(this.currentUserId);
-
-        function findWorkoutCB(workout){
-            return workout.id === workoutID;
-        }
-        this.currentWorkout = workouts.find(findWorkoutCB);
-    },
-
-    /**
-     * @author marcwes
-     * Removes a workout from storage by its ID for the current user
-     * @param {*} workoutID 
-     */
-    removeWorkout(workoutID){
-        deleteWorkoutFromFirebase(this.currentUserId, workoutID);
-    },
-
-};
+    
+}
