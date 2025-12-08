@@ -25,6 +25,7 @@
 
 //Mackan
 
+
 import { TrainingModel } from "./TrainingModelClass"
 import { UserDataModel } from "./UserDataModelClass"
 

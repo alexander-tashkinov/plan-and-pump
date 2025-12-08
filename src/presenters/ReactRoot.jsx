@@ -1,14 +1,26 @@
-//ReactRoot.jsx
-//Appens rot-komponent, Views och presenters får data från denna komponent
-import { observer } from "mobx-react-lite";
 
-export  const ReactRoot = observer(
-    function ReactRoot(props){
-        const model = props.model;
-        return (
-            <div>
-                <h1>Plan & Pump</h1>
-            </div>
-        )
-    }
-)
+// ReactRoot.jsx
+// Root component wiring presenters/views
+
+import "../style.css";
+import HomePresenter from "./homePresenter.jsx";
+import ExplorePresenter from "./explorePresenter.jsx";
+import PlansPresenter from "./plansPresenter.jsx";
+import ProfilePresenter from "./profilePresenter.jsx";
+import { NavbarPresenter } from "./navbarPresenter.jsx";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+
+export const ReactRoot = function ReactRoot({ model }) {
+  return (
+    <BrowserRouter>
+      <NavbarPresenter />
+      <Routes>
+        <Route path="/" element={<HomePresenter model={model} />} />
+        <Route path="/explore" element={<ExplorePresenter />} />
+        <Route path="/plans" element={<PlansPresenter />} />
+        <Route path="/profile" element={<ProfilePresenter />} />
+      </Routes>
+    </BrowserRouter>
+  );
+};
+

@@ -1,0 +1,23 @@
+export function NavbarView() {
+  return (
+    <nav className="w-full px-6 py-3 text-white flex items-center justify-between">
+      
+      {/* Left logo symbol */}
+      <div className="text-yellow-400 text-3xl font-bold">
+        &
+      </div>
+
+      {/* Center navigation */}
+      <div className="flex space-x-6 text-sm">
+        <a href="/" className="hover:text-yellow-400 transition">Home</a>
+        <a href="/explore" className="hover:text-yellow-400 transition">Browse</a>
+        <a href="/plans" className="hover:text-yellow-400 transition">Plans</a>
+      </div>
+
+      {/* Right username */}
+      <a href="/profile" className="text-sm text-white">
+        Username
+      </a>
+    </nav>
+  );
+}
