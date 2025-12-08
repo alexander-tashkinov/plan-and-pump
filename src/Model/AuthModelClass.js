@@ -6,6 +6,9 @@ import { makeAutoObservable } from "mobx"
 //Var lite osäker på vad som är bäst så detta kan man välja själv
 //Har en loading attribut, kan användas i ui om man vill
 
+
+//Denna tas bort motsvarande funktioner importeras till presenter direkt
+
 import { formatUser,
     sendPasswordReset,
     signInUser,
@@ -50,7 +53,7 @@ import { formatUser,
      */
     async register({email, password, displayName}){
         this.loading = true;
-        const result = await signUpUser({email, password, displayName});
+        const result = await signUpUser({email, password, displayName}); //Ej password i model??
         this.loading = false;
         if(result.error){
             this.error = result.errorMessage;
