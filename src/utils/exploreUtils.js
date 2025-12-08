@@ -33,6 +33,17 @@ export function getExerciseType(exercise) {
   );
 }
 
+/**
+ * callback för .filter() för att endast behålla övningar med bild
+ * @param {*} exercise 
+ * @returns 
+ */
+export function keepOnlyExercisesWithPicturesCB(exercise){
+    return Array.isArray(exercise.images) &&
+    exercise.images.length > 0 &&
+    typeof exercise.images[0].image === "string" &&
+    exercise.images[0].image.trim() !== "";
+}
 
 export function getDisplayImage(exercise, fallback) {
   const imageUrl = exercise?.images?.[0]?.image;

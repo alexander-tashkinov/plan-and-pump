@@ -6,7 +6,8 @@ import { placeholder,
         getEnglishName,
         getExerciseType,
         getDisplayImage,
-        getDescriptionSnippet
+        getDescriptionSnippet,
+        keepOnlyExercisesWithPicturesCB
  } from "../utils/exploreUtils.js";
 
 function mapExerciseToViewModelACB(exercise) {
@@ -46,7 +47,7 @@ const ExplorePresenter = observer(function ExploreRender(props) {
   function onSearchACB() {
     runSearchACB(trainingModel.searchParams?.name__search);
   }
-  
+
   function onToggleFilterACB(partKey) {
     const current = trainingModel.searchParams?.filters || [];
     const next = current.includes(partKey)
@@ -66,7 +67,9 @@ const ExplorePresenter = observer(function ExploreRender(props) {
     ? promiseState.data.slice(0, 20)
     : [];
 
-  const results = rawResults.map(mapExerciseToViewModelACB);
+  const results = rawResults
+  .filter(keepOnlyExercisesWithPicturesCB) //Nu visar appen endast övningar med bilder
+  .map(mapExerciseToViewModelACB);
 
   const isLoading =
     !!promiseState.promise && !promiseState.data && !promiseState.error;
