@@ -14,7 +14,7 @@ import { generateSetID, resetSetIDCounter } from "../utils/idsAndNaming.js";
 import { generateWorkoutName, generateWorkoutID } from "../utils/idsAndNaming.js";
 import { searchExercises, getExerciseByID } from "../API/exerciseSource.js";
 import { resolvePromise } from "../utils/resolvePromise.js";
-import { saveWorkoutToFirebase, getUserWorkouts, deleteWorkoutFromFirebase } from "../Firebase/FirestoreModel.js";
+import { saveWorkoutToFirebase, getUserWorkouts, deleteWorkoutFromFirebase } from "../firebase/FirestoreModel.js";
 
 
 export const model = {
