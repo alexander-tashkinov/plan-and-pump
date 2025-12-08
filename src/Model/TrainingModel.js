@@ -265,4 +265,53 @@ export const model = {
         deleteWorkoutFromFirebase(this.currentUserId, workoutID);
     },
 
+//________________________________side effect för hämta användarens alla träningspass ________________________
+
+    currentUser: null,  
+    // currentUserId: null,  
+    userWorkouts: [],
+    userWorkoutsLoading: false,
+    userWorkoutsError: null,
+
+ /**
+     * Sets the currently logged in user and stores their uid for Firestore calls.
+     * @param {*} user Firebase user object (already formatted) or null
+     */
+    setCurrentUser(user){
+        this.currentUser = user;
+        this.currentUserId = user?.uid || null;
+    },
+
+    /**
+     * Fetches workouts for the current (or provided) user and stores them.
+     * Clears local state when no user is logged in.
+     * @param {*} userId optional override uid
+     */
+    async fetchWorkoutsForCurrentUser(userId = this.currentUserId){
+        if(!userId){
+            this.userWorkouts = [];
+            this.userWorkoutsError = null;
+            this.userWorkoutsLoading = false;
+            return;
+        }
+
+        this.userWorkoutsLoading = true;
+        this.userWorkoutsError = null;
+
+        try{
+            const result = await getUserWorkouts(userId);
+            if(result?.success){
+                this.userWorkouts = result.data || [];
+            } else {
+                this.userWorkouts = [];
+                this.userWorkoutsError = result?.error || "Failed to load workouts";
+            }
+        } catch(error){
+            this.userWorkouts = [];
+            this.userWorkoutsError = error?.message || String(error);
+        } finally {
+            this.userWorkoutsLoading = false;
+        }
+    },
+ 
 };
