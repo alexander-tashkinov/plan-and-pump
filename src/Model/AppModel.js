@@ -16,9 +16,7 @@
 // en lista med hämtade workouts (firestoreModel) 
 
 //Vid tex inloggning från vyn:
-//Denna AppModel tillhandahålls till root som props
-//Vid Tryck på login i vyn anropas en funktion i presenter som
-//anropar props.authentication.login(email,password) (eller liknande).
+//Detta sköts genom funktioner importerade till AuthPresenter från firebaseAuth.js
 
 //Vid tex tillagd övning i träningspasset:
 // Vid tryck på lägg till övning i vyn:
