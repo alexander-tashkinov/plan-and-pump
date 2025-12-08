@@ -103,6 +103,11 @@ const ExplorePresenter = observer(function ExploreRender(props) {
     runSearchACB(model.searchParams?.name__search, next);
   }
 
+  // TEMPORARY: explore starts with a blank search
+  if (!promiseState.promise && !promiseState.data && !promiseState.error) {
+    runSearchACB("");
+  }
+
   const rawResults = Array.isArray(promiseState.data)
     ? promiseState.data.slice(0, 20)
     : [];
