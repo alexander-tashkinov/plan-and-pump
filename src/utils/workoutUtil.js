@@ -55,3 +55,36 @@ export function generateSetID(){
 export function resetSetIDCounter(){
     setCounter = 0;
 }
+
+/**
+ * Creates a summary for a given workout
+ * @param {*} workout 
+ * @returns a summary {totalExercises, totalSets, totalReps, totalWeight}
+ */
+export function generateWorkoutSummary(workout){
+    if(!workout) return null;
+
+    const totalExercises = workout.exercises.length();
+    let totalSets = 0;
+    let totalReps = 0;
+    let totalWeight = 0;
+
+    function sumSetAttributeCB(set){
+        totalReps += set.reps;
+        totalWeight += set.reps * set.weight;
+    }
+
+    function sumExerciseCB(exercise){
+        totalSets += ex.sets.length;
+        ex.sets.forEach(accumulateSetCB);
+    }
+
+    workout.exercises.forEach(sumExerciseCB);
+
+    return {
+        totalExercises,
+        totalSets,
+        totalReps,
+        totalWeight
+    }
+}

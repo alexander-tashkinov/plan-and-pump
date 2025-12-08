@@ -1,8 +1,11 @@
 
 import { makeAutoObservable } from "mobx";
 import { setDate, setTime } from "../utils/dateTime.js";
-import { generateSetID, resetSetIDCounter } from "../utils/idsAndNaming.js";
-import { generateWorkoutName, generateWorkoutID } from "../utils/idsAndNaming.js";
+import { generateSetID, 
+         resetSetIDCounter,
+         generateWorkoutID,
+         generateWorkoutSummary
+        } from "../utils/idsAndNaming.js"
 import { searchExercises, getExerciseByID } from "../API/exerciseSource.js";
 import { resolvePromise } from "../utils/resolvePromise.js";
 
@@ -46,7 +49,8 @@ export class TrainingModel {
             timeCompleted: null,
             name: null,
             exercises: [],
-            isCompleted: false
+            isCompleted: false,
+            summary: null
         };
 
         this.currentWorkout = workout;
@@ -121,6 +125,7 @@ export class TrainingModel {
             this.currentWorkout.timeCompleted = setTime();
             this.currentWorkout.name = generateWorkoutName(this.currentWorkout);
             resetSetIDCounter();
+            this.currentWorkout.summary = generateWorkoutSummary(this.currentWorkout);
         }
     }
 }
