@@ -29,10 +29,8 @@
 
 import { TrainingModel } from "./TrainingModelClass"
 import { UserDataModel } from "./UserDataModelClass"
-import { AuthenticationModel } from "./AuthModelClass"
 
 export const appModel = {
     training: new TrainingModel(),
     firebase: new UserDataModel(),
-    authentication : new AuthenticationModel(),
 }
