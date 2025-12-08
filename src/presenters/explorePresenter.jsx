@@ -1,6 +1,5 @@
 import { observer } from "mobx-react-lite";
 import ExploreView from "../views/exploreView.jsx";
-import { reactiveModel } from "../mobxReactiveModel.js";
 import { BODY_PARTS } from "../constants/bodyParts.js";
 import { placeholder,
         buildCombinedQuery,
@@ -11,7 +10,7 @@ import { placeholder,
  } from "../utils/exploreUtils.js";
 
 function mapExerciseToViewModelACB(exercise) {
-  const name = getEnglishName(exercise); //Should be in utils
+  const name = getEnglishName(exercise);
   return {
     id: exercise?.id ?? exercise?.pk ?? name,
     name,
@@ -22,40 +21,40 @@ function mapExerciseToViewModelACB(exercise) {
 }
 
 const ExplorePresenter = observer(function ExploreRender(props) {
-  const model = props?.model ?? reactiveModel;
-  const promiseState = model.searchPromiseState || {};
+  const trainingModel = props.model.training;
+  const promiseState = trainingModel.searchPromiseState || {};
 
   function runSearchACB(base, filters) {
     // TEMPORARY: this search trigger/param assembly should sit in the model 
-    const searchText = base ?? model.searchParams?.name__search ?? "";
-    const activeFilters = filters ?? model.searchParams?.filters ?? [];
+    const searchText = base ?? trainingModel.searchParams?.name__search ?? "";
+    const activeFilters = filters ?? trainingModel.searchParams?.filters ?? [];
     const combinedQuery = buildCombinedQuery(searchText, activeFilters);
 
-    model.setSearchString(searchText);
-    model.searchParams.filters = activeFilters;
-    model.doSearch({
-      ...model.searchParams,
+    trainingModel.setSearchString(searchText);
+    trainingModel.searchParams.filters = activeFilters;
+    trainingModel.doSearch({
+      ...trainingModel.searchParams,
       name__search: combinedQuery,
       limit: 20,
     });
   }
 
   function onQueryChangeACB(newText) {
-    model.setSearchString(newText);
+    trainingModel.setSearchString(newText);
   }
 
   function onSearchACB() {
-    runSearchACB(model.searchParams?.name__search);
+    runSearchACB(trainingModel.searchParams?.name__search);
   }
-
+  
   function onToggleFilterACB(partKey) {
-    const current = model.searchParams?.filters || [];
+    const current = trainingModel.searchParams?.filters || [];
     const next = current.includes(partKey)
       ? current.filter((key) => key !== partKey)
       : [...current, partKey];
 
-    model.searchParams.filters = next;
-    runSearchACB(model.searchParams?.name__search, next);
+    trainingModel.searchParams.filters = next;
+    runSearchACB(trainingModel.searchParams?.name__search, next);
   }
 
   // TEMPORARY: explore starts with a blank search
@@ -78,11 +77,11 @@ const ExplorePresenter = observer(function ExploreRender(props) {
 
   return (
     <ExploreView
-      query={model.searchParams?.name__search || ""}
+      query={trainingModel.searchParams?.name__search || ""}
       onQueryChange={onQueryChangeACB}
       onSearch={onSearchACB}
       bodyParts={BODY_PARTS}
-      selectedFilters={model.searchParams?.filters || []}
+      selectedFilters={trainingModel.searchParams?.filters || []}
       onToggleFilter={onToggleFilterACB}
       results={results}
       isLoading={isLoading}
