@@ -17,7 +17,7 @@ export function NavbarView({isLoggedIn, username}) {
       </div>
 
       {/* Right username */}
-      <a href="/profile" className="text-sm text-white">
+      <a href={isLoggedIn ? "/profile" : "/login"} className="text-sm text-white">
         {isLoggedIn ? username : "Login"}
       </a>
     </nav>
