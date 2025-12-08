@@ -6,7 +6,7 @@ import {
   updateProfile,
   sendPasswordResetEmail,
 } from 'firebase/auth';
-import { auth } from "./firebase/firebase.js";
+import { auth } from "./firebase.js";
 
 // Formatterar Firebase user till ett enklare objekt
 export const formatUser = (fbUser) => {
