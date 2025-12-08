@@ -24,7 +24,7 @@ import { formatUser,
 
         //start listener on creation
         this.unsubscribe = initAuthListener(
-            this.handleAuthChange, this.handleAuthError
+            this.handleAuthChange.bind(this), this.handleAuthError.bind(this)
         )
     }
 
