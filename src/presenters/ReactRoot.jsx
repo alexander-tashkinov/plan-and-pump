@@ -1,6 +1,6 @@
 //ReactRoot.jsx
 //Appens rot-komponent, Views och presenters får data från denna komponent
-import { observer } from "mobx";
+import { observer } from "mobx-react-lite";
 
 export  const ReactRoot = observer(
     function ReactRoot(props){
