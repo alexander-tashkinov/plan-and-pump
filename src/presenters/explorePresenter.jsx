@@ -1,76 +1,114 @@
-import { useEffect, useState } from "react";
+import { observer } from "mobx-react-lite";
 import ExploreView from "../views/exploreView.jsx";
-import { model as trainingModel } from "../Model/TrainingModel.js";
+import { reactiveModel } from "../mobxReactiveModel.js";
+import { BODY_PARTS } from "../constants/bodyParts.js";
 
-const ExplorePresenter = () => {
-  const [query, setQuery] = useState(
-    trainingModel.searchParams?.name__search || ""
+const placeholderSvg =
+  "<svg xmlns='http://www.w3.org/2000/svg' width='400' height='260'>" +
+  "<rect width='100%' height='100%' fill='#111111'/>" +
+  "<text x='50%' y='50%' font-size='20' fill='#666' text-anchor='middle' dominant-baseline='middle'>No image</text>" +
+  "</svg>";
+const placeholder = `data:image/svg+xml;utf8,${placeholderSvg}`;
+
+// TEMPORARY: drop this in util, pure search string builder
+function buildCombinedQuery(base, filters = []) {
+  return [base, ...filters].filter(Boolean).join(" ").trim();
+}
+
+// TEMPORARY: name lookup helper should live in util
+function getEnglishName(exercise) {
+  const english =
+    exercise?.translations?.find(
+      (t) =>
+        t?.language?.short_name === "en" ||
+        t?.language?.code === "en" ||
+        t?.language?.id === 2 ||
+        t?.language === 2
+    ) || exercise?.translations?.find((t) => t?.name);
+
+  return english?.name || exercise?.name || exercise?.title || "Exercise";
+}
+
+// TEMPORARY: type/category extraction belongs in util
+function getExerciseType(exercise) {
+  return (
+    exercise?.category?.name ||
+    exercise?.category ||
+    exercise?.exercise_base?.category?.name ||
+    "Exercise"
   );
-  const [selectedFilters, setSelectedFilters] = useState([]);
-  const quickFilters = [
-    "arms",
-    "chest",
-    "back",
-    "legs",
-    "shoulders",
-    "abs",
-    "glutes",
-  ];
-  const [, forceRender] = useState(0); // trigger re-render when model promise resolves
+}
 
-  function triggerRenderIfCurrent(promise) {
-    if (trainingModel.searchPromiseState.promise === promise) {
-      forceRender((x) => x + 1);
-    }
-  }
+// TEMPORARY: image selection with placeholder fallback should be util
+function getDisplayImage(exercise, fallback) {
+  const imageUrl = exercise?.images?.[0]?.image;
+  return imageUrl || fallback;
+}
 
-  function buildCombinedQuery(base, filters = selectedFilters) {
-    return [base, ...filters].filter(Boolean).join(" ").trim();
-  }
+// TEMPORARY: condensed description builder fits a util
+function getDescriptionSnippet(exercise) {
+  const fullDescription =
+    exercise?.description ||
+    "This exercise is good for your muscles and easy to do anywhere.";
+  return fullDescription.length > 100
+    ? fullDescription.slice(0, 100) + "."
+    : fullDescription;
+}
 
-  function toggleFilter(word) {
-    setSelectedFilters((prev) => {
-      const next = prev.includes(word)
-        ? prev.filter((w) => w !== word)
-        : [...prev, word];
-      const combined = buildCombinedQuery(query, next);
-      runSearch(combined, { skipSetQuery: true, filtersOverride: next });
-      return next;
+function mapExerciseToViewModelACB(exercise) {
+  const name = getEnglishName(exercise);
+  return {
+    id: exercise?.id ?? exercise?.pk ?? name,
+    name,
+    type: getExerciseType(exercise),
+    descriptionSnippet: getDescriptionSnippet(exercise),
+    displayImage: getDisplayImage(exercise, placeholder),
+  };
+}
+
+const ExplorePresenter = observer(function ExploreRender(props) {
+  const model = props?.model ?? reactiveModel;
+  const promiseState = model.searchPromiseState || {};
+
+  function runSearchACB(base, filters) {
+    // TEMPORARY: this search trigger/param assembly should sit in the model
+    const searchText = base ?? model.searchParams?.name__search ?? "";
+    const activeFilters = filters ?? model.searchParams?.filters ?? [];
+    const combinedQuery = buildCombinedQuery(searchText, activeFilters);
+
+    model.setSearchString(searchText);
+    model.searchParams.filters = activeFilters;
+    model.doSearch({
+      ...model.searchParams,
+      name__search: combinedQuery,
+      limit: 20,
     });
   }
 
-  function runSearch(searchTerm = "", options = {}) {
-    const filters = options.filtersOverride ?? selectedFilters;
-    const base = (searchTerm ?? "").trim();
-    if (!options.skipSetQuery) {
-      setQuery(base);
-    }
-    const combinedQuery = buildCombinedQuery(base, filters);
-    trainingModel.setSearchString(combinedQuery);
-    const params = { ...trainingModel.searchParams, limit: 20 };
-
-    trainingModel.doSearch(params);
-    const pending = trainingModel.searchPromiseState.promise;
-
-    if (!pending) {
-      forceRender((x) => x + 1);
-      return;
-    }
-
-    pending.then(
-      () => triggerRenderIfCurrent(pending),
-      () => triggerRenderIfCurrent(pending)
-    );
+  function onQueryChangeACB(newText) {
+    model.setSearchString(newText);
   }
 
-  useEffect(() => {
-    runSearch(query, { skipSetQuery: true });
-  }, []);
+  function onSearchACB() {
+    runSearchACB(model.searchParams?.name__search);
+  }
 
-  const promiseState = trainingModel.searchPromiseState || {};
-  const results = Array.isArray(promiseState.data)
+  function onToggleFilterACB(partKey) {
+    const current = model.searchParams?.filters || [];
+    const next = current.includes(partKey)
+      ? current.filter((key) => key !== partKey)
+      : [...current, partKey];
+
+    model.searchParams.filters = next;
+    runSearchACB(model.searchParams?.name__search, next);
+  }
+
+  const rawResults = Array.isArray(promiseState.data)
     ? promiseState.data.slice(0, 20)
     : [];
+
+  const results = rawResults.map(mapExerciseToViewModelACB);
+
   const isLoading =
     !!promiseState.promise && !promiseState.data && !promiseState.error;
   const error =
@@ -80,17 +118,17 @@ const ExplorePresenter = () => {
 
   return (
     <ExploreView
-      query={query}
-      onQueryChange={setQuery}
-      onSearch={() => runSearch(query)}
-      filterOptions={quickFilters}
-      selectedFilters={selectedFilters}
-      onToggleFilter={toggleFilter}
+      query={model.searchParams?.name__search || ""}
+      onQueryChange={onQueryChangeACB}
+      onSearch={onSearchACB}
+      bodyParts={BODY_PARTS}
+      selectedFilters={model.searchParams?.filters || []}
+      onToggleFilter={onToggleFilterACB}
       results={results}
       isLoading={isLoading}
       error={error}
     />
   );
-};
+});
 
 export default ExplorePresenter;

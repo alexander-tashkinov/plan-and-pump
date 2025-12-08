@@ -7,90 +7,38 @@ import {
   CardHeader,
   CardTitle,
 } from "../components/actionCard.jsx";
+import searchImg from "../assets/images/search.png";
 
-export default function ExploreView({
-  query,
-  onQueryChange,
-  onSearch,
-  results,
-  isLoading,
-  error,
-}) {
-  function handleSubmit(event) {
-    event.preventDefault();
-    onSearch && onSearch();
+export default function ExploreView(props) {
+  const {
+    query,
+    onQueryChange,
+    onSearch,
+    results,
+    isLoading,
+    error,
+    bodyParts = [],
+    selectedFilters = [],
+    onToggleFilter,
+  } = props;
+
+  function userSubmitACB(evt) {
+    evt.preventDefault();
+    const func = onSearch;
+    func && func();
   }
 
-  function handleQueryChange(event) {
-    onQueryChange && onQueryChange(event.target.value);
+  function userQueryInputACB(evt) {
+    const func = onQueryChange;
+    func && func(evt.target.value);
   }
 
-  function getEnglishName(exercise) {
-    const english =
-      exercise?.translations?.find(
-        (t) =>
-          t?.language?.short_name === "en" ||
-          t?.language?.code === "en" ||
-          t?.language?.id === 2 ||
-          t?.language === 2
-      ) || exercise?.translations?.find((t) => t?.name);
-
-    return english?.name || exercise?.name || exercise?.title || "Exercise";
+  function userBodyPartClickACB(partKey) {
+    const func = onToggleFilter;
+    func && func(partKey);
   }
 
-  function getExerciseType(exercise) {
-    return (
-      exercise?.category?.name ||
-      exercise?.category ||
-      exercise?.exercise_base?.category?.name ||
-      "Exercise"
-    );
-  }
-
-  // Body-part filter buttons (icons are just placeholders; you can swap them for real images)
-  const bodyParts = [
-    { key: "arms", label: "Arms", icon: "💪" },
-    { key: "chest", label: "Chest", icon: "🧥" },
-    { key: "back", label: "Back", icon: "🧍" },
-    { key: "legs", label: "Legs", icon: "🦵" },
-    { key: "shoulders", label: "Shoulders", icon: "🤸" },
-    { key: "abs", label: "Abs", icon: "🧱" },
-    { key: "glutes", label: "Glutes", icon: "🩳" },
-  ];
-
-  function handleBodyPartClick(partKey) {
-    // Set the search query to the body-part keyword
-    const newQuery = partKey.charAt(0).toUpperCase() + partKey.slice(1);
-    onQueryChange && onQueryChange(newQuery);
-    // User can hit Enter to search, or you can auto-trigger:
-    // onSearch && onSearch();
-  }
-
-  function renderResult(exercise) {
-    const imageUrl = exercise?.images?.[0]?.image;
-    const name = getEnglishName(exercise);
-    const type = getExerciseType(exercise);
-
-    const placeholder =
-      "data:image/svg+xml;utf8," +
-      encodeURIComponent(
-        `<svg xmlns='http://www.w3.org/2000/svg' width='400' height='260'>
-          <rect width='100%' height='100%' fill='#111111'/>
-          <text x='50%' y='50%' font-size='20' fill='#666' text-anchor='middle' dominant-baseline='middle'>No image</text>
-        </svg>`
-      );
-
-    const displayImage = imageUrl || placeholder;
-
-    const fullDescription =
-      exercise?.description ||
-      "This exercise is good for your muscles and easy to do anywhere.";
-
-    const descriptionSnippet =
-      fullDescription.length > 100
-        ? fullDescription.slice(0, 100) + "."
-        : fullDescription;
-
+  function renderResultCB(exercise) {
     return (
       <Card
         key={exercise.id}
@@ -98,20 +46,20 @@ export default function ExploreView({
       >
         <CardHeader className="flex flex-row items-start justify-between space-y-0 pb-4">
           <div>
-            <CardTitle className="text-xl mb-1">{name}</CardTitle>
+            <CardTitle className="text-xl mb-1">{exercise.name}</CardTitle>
             <CardDescription className="text-xs text-neutral-300">
-              {descriptionSnippet}
+              {exercise.descriptionSnippet}
             </CardDescription>
           </div>
           <CardAction className="ml-4 text-xs font-semibold text-yellow-400 whitespace-nowrap">
-            {type}
+            {exercise.type}
           </CardAction>
         </CardHeader>
 
         <CardContent className="pb-4 pt-0">
           <img
-            src={displayImage}
-            alt={name}
+            src={exercise.displayImage}
+            alt={exercise.name}
             className="w-full h-64 object-cover rounded-lg bg-neutral-900"
           />
         </CardContent>
@@ -128,47 +76,69 @@ export default function ExploreView({
     );
   }
 
-  const lowerQuery = (query || "").toLowerCase();
+  function renderBodyPartCB(part) {
+    const isActive = selectedFilters.includes(part.key);
+    const baseClasses =
+      "flex flex-col items-center justify-center w-20 h-20 rounded-md border text-xs font-semibold cursor-pointer transition";
+    const activeClasses = isActive
+      ? "bg-yellow-400 border-yellow-400 text-black"
+      : "bg-white border-black text-black hover:bg-neutral-100";
+
+    return (
+      <button
+        type="button"
+        key={part.key}
+        onClick={() => userBodyPartClickACB(part.key)}
+        className={`${baseClasses} ${activeClasses}`}
+      >
+        <img
+          src={part.image}
+          alt={`${part.label} icon`}
+          className="w-12 h-12 object-contain mb-1"
+        />
+        <span>{part.label}</span>
+      </button>
+    );
+  }
 
   return (
-    <div className="px-8 py-10 space-y-6">
+    <div className="px-8 py-10 space-y-10">
       {/* Search bar */}
-      <form onSubmit={handleSubmit} className="flex justify-center">
+      <form onSubmit={userSubmitACB} className="flex justify-center">
         <div className="relative w-full max-w-3xl">
-          <span className="absolute left-4 top-1/2 -translate-y-1/2 text-neutral-400">
-            🔍
+          <span className="absolute left-4 top-1/2 -translate-y-1/2 flex items-center text-neutral-400 pr-3 mr-1 border-r border-neutral-600">
+            <img
+              src={searchImg}
+              alt="Search"
+              className="w-5 h-5 object-contain opacity-70"
+            />
           </span>
           <input
             type="text"
             value={query}
-            onChange={handleQueryChange}
+            onChange={userQueryInputACB}
             placeholder="Search exercises"
-            className="w-full rounded-xl bg-neutral-700/80 text-white placeholder:text-neutral-400 pl-10 pr-4 py-3 outline-none focus:ring-2 focus:ring-yellow-500"
+            className="
+              w-full 
+              rounded-xl
+              bg-neutral-800/60
+              text-white
+              placeholder:text-neutral-400
+              pl-16 pr-4 py-3
+              outline-none 
+              border border-neutral-700
+              shadow-inner
+              focus:ring-2 focus:ring-yellow-500
+              focus:border-yellow-500
+              transition
+            "
           />
         </div>
       </form>
 
-      {/* Body-part filter buttons */}
+      {/* check boxes */}
       <div className="flex flex-wrap gap-3 justify-center">
-        {bodyParts.map((part) => {
-          const isActive = lowerQuery.includes(part.key);
-          const baseClasses =
-            "flex flex-col items-center justify-center w-20 h-20 rounded-md border text-xs font-semibold cursor-pointer transition";
-          const activeClasses = isActive
-            ? "bg-yellow-400 border-yellow-400 text-black"
-            : "bg-white border-black text-black hover:bg-neutral-100";
-          return (
-            <button
-              type="button"
-              key={part.key}
-              onClick={() => handleBodyPartClick(part.key)}
-              className={`${baseClasses} ${activeClasses}`}
-            >
-              <span className="text-2xl mb-1">{part.icon}</span>
-              <span>{part.label}</span>
-            </button>
-          );
-        })}
+        {bodyParts && bodyParts.map(renderBodyPartCB)}
       </div>
 
       {isLoading && <div>Loading exercises.</div>}
@@ -177,8 +147,11 @@ export default function ExploreView({
         <div>No exercises found.</div>
       )}
 
-      <div className="grid gap-4 place-items-center md:grid-cols-2 lg:grid-cols-3">
-        {results && results.map(renderResult)}
+      {/* search result*/}
+      <div className="flex justify-center mt-24">
+        <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3 max-w-6xl w-full place-items-center">
+          {results && results.map(renderResultCB)}
+        </div>
       </div>
     </div>
   );
