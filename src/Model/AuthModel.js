@@ -1,5 +1,6 @@
 //AuthModel.js
 //Metoder för authentisering, håller en user
+//https://jottup.com/reactjs/implement-mobx-in-react-best-practices
 
 import { formatUser,
     sendPasswordReset,
@@ -10,10 +11,7 @@ import { formatUser,
 
 export const authentication = {
     user: null,
-    error: null, //behov?
-    loading: false, //behov?
-
-    //Metoder för signIn, signOut, SignUp, Reset....
-
+    loading: false,
+    error: null,
 
 };
