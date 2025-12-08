@@ -1,4 +1,6 @@
-export function NavbarView() {
+import { use } from "react";
+
+export function NavbarView({isLoggedIn, username}) {
   return (
     <nav className="w-full px-6 py-3 text-white flex items-center justify-between">
       
@@ -16,7 +18,7 @@ export function NavbarView() {
 
       {/* Right username */}
       <a href="/profile" className="text-sm text-white">
-        Username
+        {isLoggedIn ? username : "Login"}
       </a>
     </nav>
   );

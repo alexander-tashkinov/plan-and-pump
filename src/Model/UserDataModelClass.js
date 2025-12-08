@@ -20,7 +20,8 @@ export class UserDataModel{
     userProfile = {};
     loading = false;
     error = null;
-    isLoggedIn = false; //Kan användas för conditional rendering i navbarPresenter
+    isLoggedIn = true; // användas för conditional rendering i navbarPresenter
+    placeholderUsername = "Sven Svensson";
 
     constructor(){
         makeAutoObservable(this);
