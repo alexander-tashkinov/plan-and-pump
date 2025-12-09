@@ -23,6 +23,7 @@ import { SummaryView } from "../views/summaryView";
 
 export const EditWorkoutPresenter = observer(function EditWorkoutRender({model}){
     const trainingModel = model.training;
+    const firebase = model.firebase;
     let workout = trainingModel.currentWorkout;
 
     function onAddSetACB(exerciseId) {
@@ -47,6 +48,8 @@ export const EditWorkoutPresenter = observer(function EditWorkoutRender({model})
 
     function onCompleteWorkoutACB() {
         trainingModel.completeWorkout();
+        //firebase.saveWorkoutToFirebase(userId, workout); //lägg till på något bra sätt
+
     }
 
 
