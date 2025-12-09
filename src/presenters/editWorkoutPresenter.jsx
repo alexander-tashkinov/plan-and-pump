@@ -18,6 +18,8 @@
 
 // Har lagt till den i router som "/edit"
 import { observer } from "mobx-react-lite";
+import { EditWorkoutView } from "../views/editWorkoutView";
+import { SummaryView } from "../views/summaryView";
 
 export const EditWorkoutPresenter = observer(function EditWorkoutRender({model}){
     const trainingModel = model.training;
@@ -39,7 +41,7 @@ export const EditWorkoutPresenter = observer(function EditWorkoutRender({model})
         trainingModel.changeWeight(exerciseId, setID, weight);
     }
 
-    function onRemoveExercise(exerciseId) {
+    function onRemoveExerciseACB(exerciseId) {
         trainingModel.removeExercise(exerciseId);
     }
 
@@ -48,11 +50,9 @@ export const EditWorkoutPresenter = observer(function EditWorkoutRender({model})
     }
 
 
-//Avkommentera när vyn för edit är skapad
-
-    return 
-            /*<div>
-                 ( <EditWorkoutView 
+    return (
+            <div>
+                <EditWorkoutView 
                 workout = {workout}
                 onAddSet = {onAddSetACB}
                 onRemoveSet={onRemoveSetACB}
@@ -62,6 +62,6 @@ export const EditWorkoutPresenter = observer(function EditWorkoutRender({model})
                 onCompleteWorkout={onCompleteWorkoutACB}
                 />
                 <SummaryView summary ={model.training.currentWorkout?.summary}/>
-              <div/>
-              ); */
+              </div>
+              );
 })

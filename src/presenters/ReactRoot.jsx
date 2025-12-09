@@ -20,7 +20,7 @@ export const ReactRoot = function ReactRoot({ model }) {
         <Route path="/explore" element={<ExplorePresenter model = { model } />} />
         <Route path="/plans" element={<PlansPresenter model = {model}/>} />
         <Route path="/profile" element={<ProfilePresenter model = {model}/>} />
-        {/*<Route path="/edit" element = {<EditWorkoutPresenter model = {model}/>}/>*/}
+        <Route path="/edit" element = {<EditWorkoutPresenter model = {model}/>}/>
       </Routes>
     </BrowserRouter>
   );
