@@ -23,7 +23,7 @@ export class UserDataModel{
     isLoggedIn = false; // användas för conditional rendering i navbarPresenter
     currentUser = null;
     currentUserId = null;
-    placeholderUsername = "Sven Svensson"; //PLACEHOLDER
+    placeholderUsername = "Guest"; //PLACEHOLDER
 
     constructor(){
         makeAutoObservable(this);
@@ -41,6 +41,7 @@ export class UserDataModel{
         this.currentUser = user;
         this.currentUserId = user?.uid || null;
         this.isLoggedIn = !!user;
+        this.placeholderUsername = user?.displayName || user?.email || "Guest";
 
         if (this.currentUserId) {
             this.getUserWorkouts(this.currentUserId);

@@ -17,6 +17,7 @@ export const ReactRoot = function ReactRoot({ model }) {
       <NavbarPresenter model = {model}/>
       <Routes>
         <Route path="/" element={<HomePresenter model={model} />} />
+        <Route path="/login" element={<HomePresenter model={model} initialMode="login" />} />
         <Route path="/explore" element={<ExplorePresenter model = { model } />} />
         <Route path="/plans" element={<PlansPresenter model = {model}/>} />
         <Route path="/profile" element={<ProfilePresenter model = {model}/>} />
@@ -25,4 +26,3 @@ export const ReactRoot = function ReactRoot({ model }) {
     </BrowserRouter>
   );
 };
-

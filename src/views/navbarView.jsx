@@ -19,7 +19,7 @@ export function NavbarView({ user, onSignOut }) {
 
       {/* Right username */}
       <div className="flex items-center gap-3 text-sm">
-        <a href={user ? "/profile" : "/"} className="text-white hover:text-yellow-400 transition">
+        <a href={user ? "/profile" : "/login"} className="text-white hover:text-yellow-400 transition">
           {displayName}
         </a>
         {user ? (
