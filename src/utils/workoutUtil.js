@@ -59,19 +59,24 @@ export function resetSetIDCounter(){
 /**
  * Creates a summary for a given workout
  * @param {*} workout 
- * @returns a summary {totalExercises, totalSets, totalReps, totalWeight}
+ * @returns a summary {totalExercises, totalSets, totalReps, totalWeight, heaviestSet}
  */
 export function generateWorkoutSummary(workout){
     if(!workout) return null;
 
-    const totalExercises = workout.exercises.length();
+    const totalExercises = workout.exercises.length;
     let totalSets = 0;
     let totalReps = 0;
     let totalWeight = 0;
+    let heaviestSet = 0;
 
     function sumSetAttributeCB(set){
         totalReps += set.reps;
         totalWeight += set.reps * set.weight;
+
+        if(set.weight > heaviestSet){
+            heaviestSet = set.weight;
+        }
     }
 
     function sumExerciseCB(exercise){
@@ -85,6 +90,7 @@ export function generateWorkoutSummary(workout){
         totalExercises,
         totalSets,
         totalReps,
-        totalWeight
+        totalWeight,
+        heaviestSet
     }
 }

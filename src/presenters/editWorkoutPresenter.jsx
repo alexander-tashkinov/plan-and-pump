@@ -11,6 +11,11 @@
 
 // "Finish Workout" --> knapp som sparar passet
 
+//En summaryView kan läggas till under som summerar träningspasset
+// "Exercises: 4"    "Set: 20"   "Reps: 183"
+// "Volume: 1576 kg"
+//
+
 // Har lagt till den i router som "/edit"
 import { observer } from "mobx-react-lite";
 
@@ -45,7 +50,9 @@ export const EditWorkoutPresenter = observer(function EditWorkoutRender({model})
 
 //Avkommentera när vyn för edit är skapad
 
-    return /* ( <EditWorkoutView 
+    return 
+            /*<div>
+                 ( <EditWorkoutView 
                 workout = {workout}
                 onAddSet = {onAddSetACB}
                 onRemoveSet={onRemoveSetACB}
@@ -53,5 +60,8 @@ export const EditWorkoutPresenter = observer(function EditWorkoutRender({model})
                 onChangeWeight={onChangeWeightACB}
                 onRemoveExercise={onRemoveExerciseACB}
                 onCompleteWorkout={onCompleteWorkoutACB}
-                />); */
+                />
+                <SummaryView summary ={model.training.currentWorkout?.summary}/>
+              <div/>
+              ); */
 })
