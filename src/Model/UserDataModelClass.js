@@ -20,7 +20,7 @@ export class UserDataModel{
     userProfile = {};
     loading = false;
     error = null;
-    isLoggedIn = false; // användas för conditional rendering i navbarPresenter
+    isLoggedIn = false;
     currentUser = null;
     currentUserId = null;
     placeholderUsername = "Guest"; //PLACEHOLDER

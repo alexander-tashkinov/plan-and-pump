@@ -17,6 +17,7 @@
 //
 
 // Har lagt till den i router som "/edit"
+
 import { observer } from "mobx-react-lite";
 import { EditWorkoutView } from "../views/editWorkoutView";
 import { SummaryView } from "../views/summaryView";
@@ -24,7 +25,9 @@ import { SummaryView } from "../views/summaryView";
 export const EditWorkoutPresenter = observer(function EditWorkoutRender({model}){
     const trainingModel = model.training;
     const firebase = model.firebase;
-    let workout = trainingModel.currentWorkout;
+
+    const workout = trainingModel.currentWorkout;
+    const userId = firebase.currentUserId;
 
     function onAddSetACB(exerciseId) {
         trainingModel.addSet(exerciseId, 0, 0);
@@ -48,8 +51,7 @@ export const EditWorkoutPresenter = observer(function EditWorkoutRender({model})
 
     function onCompleteWorkoutACB() {
         trainingModel.completeWorkout();
-        //firebase.saveWorkoutToFirebase(userId, workout); //lägg till på något bra sätt
-
+        firebase.saveWorkoutToFirebase(userId, workout);
     }
 
 
@@ -64,7 +66,7 @@ export const EditWorkoutPresenter = observer(function EditWorkoutRender({model})
                 onRemoveExercise={onRemoveExerciseACB}
                 onCompleteWorkout={onCompleteWorkoutACB}
                 />
-                <SummaryView summary ={model.training.currentWorkout?.summary}/>
+                <SummaryView summary ={workout?.summary}/>
               </div>
               );
 })
