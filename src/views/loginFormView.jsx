@@ -69,7 +69,7 @@ export function LoginFormView({
         {onCancel ? (
           <button
             type="button"
-            className="border px-4 py-2 rounded" weat
+            className="border px-4 py-2 rounded"
             onClick={onCancel}
             disabled={isLoading}
           >

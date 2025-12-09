@@ -2,7 +2,7 @@
 // The first view that the user sees
 // Buttons for logging in or creating an account
 
-export function WelcomeView(props) {
+export function WelcomeView({ onJoinNow, onLogin }) {
 	return (
 		<div className="min-h-screen flex items-center justify-center">
 			<div className="text-center">
@@ -15,18 +15,23 @@ export function WelcomeView(props) {
 				</p>
 
 				<div className="mb-4">
-					<a
-						href="#"
+					<button
+						type="button"
 						className="inline-block px-16 py-3 text-lg font-semibold text-white bg-yellow-500 rounded-sm shadow-md hover:bg-yellow-400 transition"
+						onClick={onJoinNow}
 					>
 						Join now
-					</a>
+					</button>
 				</div>
 
 				<div>
-					<a href="#" className="text-xs text-gray-200 hover:underline">
+					<button
+						type="button"
+						className="text-xs text-gray-200 hover:underline"
+						onClick={onLogin}
+					>
 						Log in
-					</a>
+					</button>
 				</div>
 			</div>
 		</div>

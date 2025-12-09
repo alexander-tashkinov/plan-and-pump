@@ -21,6 +21,8 @@ export class UserDataModel{
     loading = false;
     error = null;
     isLoggedIn = false; // användas för conditional rendering i navbarPresenter
+    currentUser = null;
+    currentUserId = null;
     placeholderUsername = "Sven Svensson"; //PLACEHOLDER
 
     constructor(){
@@ -29,6 +31,25 @@ export class UserDataModel{
 
     setErrorMessage(message){
         this.error = message;
+    }
+
+    /**
+     * Keep auth state in sync with Firebase listener.
+     * Sets user, uid, and triggers loading/clearing workouts.
+     */
+    setCurrentUser(user){
+        this.currentUser = user;
+        this.currentUserId = user?.uid || null;
+        this.isLoggedIn = !!user;
+
+        if (this.currentUserId) {
+            this.getUserWorkouts(this.currentUserId);
+        } else {
+            this.userWorkouts = [];
+            this.userProfile = {};
+            this.error = null;
+            this.loading = false;
+        }
     }
 
     saveWorkoutToFirebase = async (userId, workout) => {

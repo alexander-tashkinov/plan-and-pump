@@ -1,13 +1,20 @@
 import { NavbarView } from "../views/navbarView.jsx";
 import { observer } from "mobx-react-lite";
+import { signOutUser } from "../firebase/firebaseAuth.js";
 
-//Förberett för conditional rendering i navbarView //Mackan
-
+// Nav connected to Firebase auth state
 export const NavbarPresenter = observer(function NavbarRender({model}) {
   const firebase = model.firebase;
+  const user = firebase.currentUser;
 
-  return (<NavbarView 
-            isLoggedIn = {firebase.isLoggedIn}
-            username = {firebase.placeholderUsername}/>); //ska bytas till firebase.userProfile.username ellerliknande
+  async function onSignOutACB() {
+    await signOutUser();
   }
-)
+
+  return (
+    <NavbarView 
+      user={user}
+      onSignOut={onSignOutACB}
+    />
+  );
+});

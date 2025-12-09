@@ -1,6 +1,6 @@
-import { use } from "react";
+export function NavbarView({ user, onSignOut }) {
+  const displayName = user?.displayName || user?.email || "Login";
 
-export function NavbarView({isLoggedIn, username}) {
   return (
     <nav className="w-full px-6 py-3 text-white flex items-center justify-between">
       
@@ -18,9 +18,20 @@ export function NavbarView({isLoggedIn, username}) {
       </div>
 
       {/* Right username */}
-      <a href={isLoggedIn ? "/profile" : "/login"} className="text-sm text-white">
-        {isLoggedIn ? username : "Login"}
-      </a>
+      <div className="flex items-center gap-3 text-sm">
+        <a href={user ? "/profile" : "/"} className="text-white hover:text-yellow-400 transition">
+          {displayName}
+        </a>
+        {user ? (
+          <button
+            type="button"
+            onClick={onSignOut}
+            className="border border-white/30 px-3 py-1 rounded hover:bg-white/10 transition"
+          >
+            Log out
+          </button>
+        ) : null}
+      </div>
     </nav>
   );
 }
