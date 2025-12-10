@@ -81,13 +81,24 @@ export class UserDataModel{
      * @param {*} userId 
      * @returns 
      */
-    getUserWorkouts = async (userId) => {
+  getUserWorkouts = async (userId) => {
         this.loading = true;
       try {
         if (!userId) throw new Error('Cannot fetch workouts without userId');
         const workoutsRef = collection(db, 'users', userId, 'workouts');
-        const q = query(workoutsRef, orderBy('createdAt', 'desc'));
-        const querySnapshot = await getDocs(q);
+        let querySnapshot;
+
+        try {
+          const byDate = query(workoutsRef, orderBy('date', 'desc'));
+          querySnapshot = await getDocs(byDate);
+        } catch (_err) {
+          try {
+            const byCreated = query(workoutsRef, orderBy('createdAt', 'desc'));
+            querySnapshot = await getDocs(byCreated);
+          } catch (__err) {
+            querySnapshot = await getDocs(workoutsRef);
+          }
+        }
     
         const workouts = [];
         querySnapshot.forEach((docSnap) => {
