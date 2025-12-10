@@ -18,6 +18,7 @@ function mapExerciseToViewModelACB(exercise) {
     type: getExerciseType(exercise),
     descriptionSnippet: getDescriptionSnippet(exercise),
     displayImage: getDisplayImage(exercise, placeholder),
+    original: exercise,
   };
 }
 
@@ -63,6 +64,10 @@ const ExplorePresenter = observer(function ExploreRender(props) {
     runSearchACB("");
   }
 
+  function onAddExerciseACB(exerciseViewModel){
+    trainingModel.addExercise(exerciseViewModel.original);
+  }
+
   const rawResults = Array.isArray(promiseState.data)
     ? promiseState.data.slice(0, 20)
     : [];
@@ -83,6 +88,7 @@ const ExplorePresenter = observer(function ExploreRender(props) {
       query={trainingModel.searchParams?.name__search || ""}
       onQueryChange={onQueryChangeACB}
       onSearch={onSearchACB}
+      onAddExercise={onAddExerciseACB}
       bodyParts={BODY_PARTS}
       selectedFilters={trainingModel.searchParams?.filters || []}
       onToggleFilter={onToggleFilterACB}

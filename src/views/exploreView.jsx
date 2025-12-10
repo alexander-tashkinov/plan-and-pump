@@ -20,6 +20,7 @@ export default function ExploreView(props) {
     bodyParts = [],
     selectedFilters = [],
     onToggleFilter,
+    onAddExercise,
   } = props;
 
   function userSubmitACB(evt) {
@@ -36,6 +37,11 @@ export default function ExploreView(props) {
   function userBodyPartClickACB(partKey) {
     const func = onToggleFilter;
     func && func(partKey);
+  }
+
+  function userAddExerciseACB(exercise){
+    const func = onAddExercise;
+    func && func(exercise);
   }
 
   function renderResultCB(exercise) {
@@ -65,7 +71,8 @@ export default function ExploreView(props) {
         </CardContent>
 
         <CardFooter className="flex flex-col gap-3 pt-0">
-          <button className="w-full rounded-full bg-yellow-500 text-black text-sm font-semibold py-2 hover:bg-yellow-400 transition cursor-pointer">
+          <button className="w-full rounded-full bg-yellow-500 text-black text-sm font-semibold py-2 hover:bg-yellow-400 transition cursor-pointer"
+          onClick={userAddExerciseACB(exercise)}>
             Add
           </button>
           <button className="w-full rounded-full bg-neutral-900 text-white text-sm font-semibold py-2 border border-neutral-700 hover:bg-neutral-800 transition cursor-pointer">
