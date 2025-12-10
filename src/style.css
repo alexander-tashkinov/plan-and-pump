@@ -23,3 +23,23 @@ body {
   @apply min-h-screen bg-gradient-to-r from-neutral-900 to-neutral-800;
   font-family: var(--font-boldye);
 }
+
+/* Minimal scrollbar styling for horizontal exercise list */
+.scroll-slim::-webkit-scrollbar {
+  height: 8px;
+}
+
+.scroll-slim::-webkit-scrollbar-track {
+  background: #2f2f2f;
+  border-radius: 999px;
+}
+
+.scroll-slim::-webkit-scrollbar-thumb {
+  background: #a3a3a3;
+  border-radius: 999px;
+}
+
+.scroll-slim::-webkit-scrollbar-thumb:hover {
+  background: #c7c7c7;
+}
+
