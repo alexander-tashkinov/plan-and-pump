@@ -72,7 +72,7 @@ export default function ExploreView(props) {
 
         <CardFooter className="flex flex-col gap-3 pt-0">
           <button className="w-full rounded-full bg-yellow-500 text-black text-sm font-semibold py-2 hover:bg-yellow-400 transition cursor-pointer"
-          onClick={userAddExerciseACB(exercise)}>
+          onClick={() => userAddExerciseACB(exercise)}>
             Add
           </button>
           <button className="w-full rounded-full bg-neutral-900 text-white text-sm font-semibold py-2 border border-neutral-700 hover:bg-neutral-800 transition cursor-pointer">

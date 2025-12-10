@@ -82,6 +82,7 @@ export class TrainingModel {
         const newExercise = this.createExerciseInWorkout(exercise);
         this.currentWorkout.exercises.push(newExercise);
         this.updateWorkoutSummary();
+        console.log("addExercise called");
     }
 
     removeExercise(exerciseId) {

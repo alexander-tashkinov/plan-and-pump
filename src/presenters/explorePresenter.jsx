@@ -18,7 +18,7 @@ function mapExerciseToViewModelACB(exercise) {
     type: getExerciseType(exercise),
     descriptionSnippet: getDescriptionSnippet(exercise),
     displayImage: getDisplayImage(exercise, placeholder),
-    original: exercise,
+    originalApiObject: exercise,
   };
 }
 
@@ -65,7 +65,7 @@ const ExplorePresenter = observer(function ExploreRender(props) {
   }
 
   function onAddExerciseACB(exerciseViewModel){
-    trainingModel.addExercise(exerciseViewModel.original);
+    trainingModel.addExercise(exerciseViewModel.originalApiObject);
   }
 
   const rawResults = Array.isArray(promiseState.data)
