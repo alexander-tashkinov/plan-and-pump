@@ -45,6 +45,8 @@ const AuthPresenter = observer(function AuthPresenter({ model, initialMode }) {
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState(null);
 
+  const showingForm = mode === "login" || mode === "signup";
+
   function resetForms() {
     setLoginEmail("");
     setLoginPassword("");
@@ -95,43 +97,55 @@ const AuthPresenter = observer(function AuthPresenter({ model, initialMode }) {
     return <HomeView />;
   }
 
-  if (mode === "login") {
-    return (
-      <LoginFormView
-        email={loginEmail}
-        password={loginPassword}
-        onEmailChange={setLoginEmail}
-        onPasswordChange={setLoginPassword}
-        onSubmit={onLoginSubmitACB}
-        onCancel={goToWelcome}
-        isLoading={isLoading}
-        error={error}
-      />
-    );
-  }
-
-  if (mode === "signup") {
-    return (
-      <CreateAccountFormView
-        displayName={signupDisplayName}
-        email={signupEmail}
-        password={signupPassword}
-        onDisplayNameChange={setSignupDisplayName}
-        onEmailChange={setSignupEmail}
-        onPasswordChange={setSignupPassword}
-        onSubmit={onSignupSubmitACB}
-        onCancel={goToWelcome}
-        isLoading={isLoading}
-        error={error}
-      />
-    );
-  }
-
   return (
-    <WelcomeView
-      onJoinNow={() => setMode("signup")}
-      onLogin={() => setMode("login")}
-    />
+    <div className="relative min-h-screen">
+      <WelcomeView
+        onJoinNow={() => setMode("signup")}
+        onLogin={() => setMode("login")}
+      />
+
+      {showingForm ? (
+        <div
+          className="absolute inset-0 flex items-center justify-center px-4 py-8 bg-transparent"
+          onClick={goToWelcome}
+        >
+          <style>
+            {`@keyframes authScaleIn { from { transform: scale(0.9);} to { transform: scale(1);} }`}
+          </style>
+          <div
+            key={`auth-modal-${mode}-${showingForm}`}
+            className="w-full max-w-md bg-black/80 border border-neutral-800 rounded-2xl shadow-2xl p-6 animate-[authScaleIn_0.2s_ease-out_forwards]"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {mode === "login" ? (
+              <LoginFormView
+                email={loginEmail}
+                password={loginPassword}
+                onEmailChange={setLoginEmail}
+                onPasswordChange={setLoginPassword}
+                onSubmit={onLoginSubmitACB}
+                onCancel={goToWelcome}
+                isLoading={isLoading}
+                error={error}
+              />
+            ) : (
+              <CreateAccountFormView
+                displayName={signupDisplayName}
+                email={signupEmail}
+                password={signupPassword}
+                onDisplayNameChange={setSignupDisplayName}
+                onEmailChange={setSignupEmail}
+                onPasswordChange={setSignupPassword}
+                onSubmit={onSignupSubmitACB}
+                onCancel={goToWelcome}
+                isLoading={isLoading}
+                error={error}
+              />
+            )}
+          </div>
+        </div>
+      ) : null}
+    </div>
   );
 });
 
