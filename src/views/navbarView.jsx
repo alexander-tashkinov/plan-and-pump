@@ -13,8 +13,14 @@ export function NavbarView({ user, onSignOut }) {
       <div className="flex space-x-6 text-sm">
         <a href="/" className="hover:text-yellow-400 transition">Home</a>
         <a href="/explore" className="hover:text-yellow-400 transition">Browse</a>
-        <a href="/plans" className="hover:text-yellow-400 transition">Plans</a>
-        <a href="/edit" className="hover:text-yellow-400 transition">Current Workout</a>
+
+        {user ? (
+          <>
+            <a href="/plans" className="hover:text-yellow-400 transition">Plans</a>
+            <a href="/edit" className="hover:text-yellow-400 transition">Current Workout</a>
+          </>
+        ) : null}
+        
       </div>
 
       {/* Right username */}
