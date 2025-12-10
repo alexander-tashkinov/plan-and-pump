@@ -80,8 +80,8 @@ export function generateWorkoutSummary(workout){
     }
 
     function sumExerciseCB(exercise){
-        totalSets += ex.sets.length;
-        ex.sets.forEach(accumulateSetCB);
+        totalSets += exercise.sets.length;
+        exercise.sets.forEach(sumSetAttributeCB);
     }
 
     workout.exercises.forEach(sumExerciseCB);

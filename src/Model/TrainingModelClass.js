@@ -8,6 +8,7 @@ import { generateSetID,
         } from "../utils/workoutUtil.js"
 import { searchExercises, getExerciseByID } from "../API/exerciseSource.js";
 import { resolvePromise } from "../utils/resolvePromise.js";
+import { getEnglishName } from "../utils/exploreUtils.js";
 
 export class TrainingModel {
     currentWorkout = null;
@@ -16,6 +17,7 @@ export class TrainingModel {
 
     constructor() {
         makeAutoObservable(this);
+        this.currentWorkout = this.createEmptyWorkout();
     }
 
     setWorkout(workout){
@@ -70,7 +72,7 @@ export class TrainingModel {
     createExerciseInWorkout(exercise) {
         return {
             exerciseId: exercise.id,
-            exerciseName: exercise.name,
+            exerciseName: getEnglishName(exercise),
             category: exercise.category.name,
             sets: [],
         };
@@ -79,13 +81,14 @@ export class TrainingModel {
     addExercise(exercise) {
         const newExercise = this.createExerciseInWorkout(exercise);
         this.currentWorkout.exercises.push(newExercise);
-        updateWorkoutSummary();
+        this.updateWorkoutSummary();
+        console.log("addExercise called");
     }
 
     removeExercise(exerciseId) {
         this.currentWorkout.exercises =
             this.currentWorkout.exercises.filter(ex => ex.exerciseId !== exerciseId);
-        updateWorkoutSummary();
+        this.updateWorkoutSummary();
     }
 
     createSet(reps, weight) {
@@ -101,7 +104,7 @@ export class TrainingModel {
         if (exercise) {
             exercise.sets.push(this.createSet(reps, weight));
         }
-        updateWorkoutSummary();
+        this.updateWorkoutSummary();
     }
 
     changeReps(exerciseId, setID, reps) {
@@ -113,7 +116,7 @@ export class TrainingModel {
 
         set.reps = reps;
 
-        updateWorkoutSummary();
+        this.updateWorkoutSummary();
     }
 
     changeWeight(exerciseId, setID, weight) {
@@ -125,7 +128,7 @@ export class TrainingModel {
 
         set.weight = weight;
 
-        updateWorkoutSummary();
+        this.updateWorkoutSummary();
     }
 
     removeSet(exerciseId, setID) {
@@ -133,7 +136,7 @@ export class TrainingModel {
         if (!exercise) return;
 
         exercise.sets = exercise.sets.filter(s => s.setID !== setID);
-        updateWorkoutSummary();
+        this.updateWorkoutSummary();
     }
 
     completeWorkout() {
@@ -143,7 +146,7 @@ export class TrainingModel {
             this.currentWorkout.timeCompleted = setTime();
             this.currentWorkout.name = generateWorkoutName(this.currentWorkout);
             resetSetIDCounter();
-            updateWorkoutSummary();
+            this.updateWorkoutSummary();
         }
     }
 }
