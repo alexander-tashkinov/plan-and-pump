@@ -17,6 +17,7 @@ import { db } from "../firebase/firebase";
 
 export class UserDataModel{
     userWorkouts = [];
+    favoriteWorkoutIds = [];
     userProfile = {};
     loading = false;
     error = null;
@@ -51,6 +52,21 @@ export class UserDataModel{
             this.error = null;
             this.loading = false;
         }
+    }
+
+    getWorkout(workoutId){
+      return this.userWorkouts.find(workout => workout.id === workoutId);
+    }
+
+    saveWorkoutAsFavorite(workoutId){
+      if(!workoutId){
+        return;
+      }
+      this.favoriteWorkoutIds.push(workoutId);
+    }
+
+    removeWorkoutFromFavorites(workoutId){
+      this.favoriteWorkoutIds = this.favoriteWorkoutIds.filter(id => id !== workoutId);
     }
 
     saveWorkoutToFirebase = async (userId, workout) => {
