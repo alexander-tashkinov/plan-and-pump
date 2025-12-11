@@ -4,7 +4,8 @@ import { setDate, setTime } from "../utils/dateTime.js";
 import { generateSetID, 
          resetSetIDCounter,
          generateWorkoutID,
-         generateWorkoutSummary
+         generateWorkoutSummary,
+         generateWorkoutName
         } from "../utils/workoutUtil.js"
 import { searchExercises, getExerciseByID } from "../API/exerciseSource.js";
 import { resolvePromise } from "../utils/resolvePromise.js";
@@ -20,9 +21,23 @@ export class TrainingModel {
         this.currentWorkout = this.createEmptyWorkout();
     }
 
-    setWorkout(workout){
-        if(!workout) return;
-        this.currentWorkout = workout;
+    trainAgain(oldWorkout){
+        if(!oldWorkout){
+            return;
+        }
+        const newWorkout = {
+            ...oldWorkout,
+            id: generateWorkoutID(),
+            dateStarted: setDate(),
+            timeStarted: setTime(),
+            dateCompleted: null,
+            timeCompleted: null,
+            isCompleted: false,
+            summary: {...oldWorkout.summary},
+            exercises: structuredClone(oldWorkout.exercises)
+        };
+
+        this.currentWorkout = newWorkout;
     }
 
     doSearch(params) {
@@ -92,6 +107,9 @@ export class TrainingModel {
     }
 
     createSet(reps, weight) {
+        if(reps < 0){
+            throw new Error("Reps cant be less than 0");
+        }
         return {
             setID: generateSetID(),
             reps: reps ?? 0,
@@ -108,6 +126,9 @@ export class TrainingModel {
     }
 
     changeReps(exerciseId, setID, reps) {
+        if(reps < 0){
+            throw new Error("Reps cant be less than 0");
+        }
         const exercise = this.currentWorkout.exercises.find(ex => ex.exerciseId === exerciseId);
         if (!exercise) return;
 
