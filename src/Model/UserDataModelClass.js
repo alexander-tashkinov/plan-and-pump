@@ -52,10 +52,14 @@ export class UserDataModel{
             this.error = null;
             this.loading = false;
         }
-    }
+    };
 
     getWorkout(workoutId){
       return this.userWorkouts.find(workout => workout.id === workoutId);
+    };
+
+    getFavoriteWorkoutsAsObjects(){
+      return this.favoriteWorkoutIds.map(id => this.getWorkout(id));
     }
 
     saveWorkoutAsFavorite(workoutId){
@@ -63,11 +67,11 @@ export class UserDataModel{
         return;
       }
       this.favoriteWorkoutIds.push(workoutId);
-    }
+    };
 
     removeWorkoutFromFavorites(workoutId){
       this.favoriteWorkoutIds = this.favoriteWorkoutIds.filter(id => id !== workoutId);
-    }
+    };
 
     saveWorkoutToFirebase = async (userId, workout) => {
       try {
