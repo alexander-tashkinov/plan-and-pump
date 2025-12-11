@@ -1,3 +1,5 @@
+import { NavLink } from "react-router-dom";
+
 export function NavbarView({ user, onSignOut, currentPath = "/" }) {
   const displayName = user?.displayName || user?.email || "Login";
 
@@ -17,25 +19,24 @@ export function NavbarView({ user, onSignOut, currentPath = "/" }) {
 
       {/* Center container: navigation (always centered) */}
       <div className="flex-none flex space-x-6 text-sm justify-center">
-        <a href="/" className={linkClass("/")}>Home</a>
-        <a href="/explore" className={linkClass("/explore")}>Browse</a>
+        <NavLink to="/" >Home</NavLink>
+        <NavLink to="/explore">Browse</NavLink>
 
         {user ? (
           <>
-            <a href="/plans" className={linkClass("/plans")}>Plans</a>
-            <a href="/edit" className={linkClass("/edit")}>Current Workout</a>
+            <NavLink to="/plans">Plans</NavLink>
+            <NavLink to="/edit">Current Workout</NavLink>
           </>
         ) : null}
       </div>
 
       {/* Right container: user info */}
       <div className="flex-1 flex items-center justify-end gap-3 text-sm">
-        <a
-          href={user ? "/profile" : "/login"}
+        <NavLink to={user ? "/profile" : "/login"}
           className={linkClass("/profile")}
         >
           {displayName}
-        </a>
+        </NavLink>
         {user ? (
           <button
             type="button"

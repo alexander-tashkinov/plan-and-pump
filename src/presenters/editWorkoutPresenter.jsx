@@ -10,6 +10,8 @@
 // "Namn på övning 2" .... osv
 
 // "Finish Workout" --> knapp som sparar passet
+// Extra: "Save workout to plan" men då behöver vi skapa funktionalitet för detta i modellen
+// dvs. olika workoutplans som innehåller olika pass för en användare.
 
 //En summaryView kan läggas till under som summerar träningspasset
 // "Exercises: 4"    "Set: 20"   "Reps: 183"
