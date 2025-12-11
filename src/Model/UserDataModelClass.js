@@ -11,13 +11,13 @@ import {
   deleteDoc,
   query,
   orderBy,
+  updateDoc,
 } from 'firebase/firestore';
 import { db } from "../firebase/firebase";
 
 
 export class UserDataModel{
     userWorkouts = [];
-    favoriteWorkoutIds = [];
     userProfile = {};
     loading = false;
     error = null;
@@ -58,20 +58,9 @@ export class UserDataModel{
       return this.userWorkouts.find(workout => workout.id === workoutId);
     };
 
-    getFavoriteWorkoutsAsObjects(){
-      return this.favoriteWorkoutIds.map(id => this.getWorkout(id));
+    getFavoriteWorkouts(){
+      return this.userWorkouts.filter(w => w.isFavorite);
     }
-
-    saveWorkoutAsFavorite(workoutId){
-      if(!workoutId){
-        return;
-      }
-      this.favoriteWorkoutIds.push(workoutId);
-    };
-
-    removeWorkoutFromFavorites(workoutId){
-      this.favoriteWorkoutIds = this.favoriteWorkoutIds.filter(id => id !== workoutId);
-    };
 
     saveWorkoutToFirebase = async (userId, workout) => {
       try {
@@ -81,6 +70,7 @@ export class UserDataModel{
         const now = new Date().toISOString();
         const payload = {
           ...workout,
+          isFavorite: workout.isFavorite ?? false,
           createdAt: workout.createdAt || now,
           updatedAt: now,
         };
@@ -122,7 +112,12 @@ export class UserDataModel{
     
         const workouts = [];
         querySnapshot.forEach((docSnap) => {
-          workouts.push({ id: docSnap.id, ...docSnap.data() });
+          const data = docSnap.data();
+          workouts.push({
+            id: docSnap.id,
+            isFavorite: data?.isFavorite ?? false,
+            ...data,
+          });
         });
     
         this.userWorkouts = workouts;
@@ -195,5 +190,32 @@ export class UserDataModel{
         return { success: false, error: error.message };
       }
     };
+    
+    /**
+     * Toggle or set favorite flag for a workout and persist to Firestore.
+     */
+    async setWorkoutFavorite(workoutId, isFavorite){
+      if(!this.currentUserId || !workoutId){
+        return { success: false, error: "Missing userId or workoutId" };
+      }
+
+      const workout = this.getWorkout(workoutId);
+      if (workout) {
+        workout.isFavorite = isFavorite;
+      }
+
+      try{
+        const workoutRef = doc(db, 'users', this.currentUserId, 'workouts', workoutId);
+        await updateDoc(workoutRef, {
+          isFavorite,
+          updatedAt: new Date().toISOString(),
+        });
+        return { success: true };
+      } catch(error){
+        console.error("Error updating favorite", error);
+        this.setErrorMessage(error.message);
+        return { success: false, error: error.message };
+      }
+    }
     
 }

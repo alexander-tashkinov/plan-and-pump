@@ -67,6 +67,7 @@ export class TrainingModel {
             name: null,
             exercises: [],
             isCompleted: false,
+            isFavorite: false,
 
             summary: { totalExercises: 0, 
                        totalSets: 0,
