@@ -24,7 +24,6 @@ export function NavbarView({ user, onSignOut, currentPath = "/" }) {
 
         {user ? (
           <>
-            <NavLink to="/plans">Plans</NavLink>
             <NavLink to="/edit">Current Workout</NavLink>
           </>
         ) : null}

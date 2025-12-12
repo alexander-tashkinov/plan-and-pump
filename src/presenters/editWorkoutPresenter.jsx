@@ -57,7 +57,9 @@ const EditWorkoutPresenter = observer(function EditWorkoutRender({ model }) {
 
   function onSetCountACB(exerciseId, targetCount) {
     const wanted = Math.max(0, Math.floor(Number(targetCount) || 0));
-    const exercise = rawExercises.find((ex) => (ex.exerciseId || ex.id) === exerciseId);
+    const exercise = rawExercises.find(
+      (exerciseItem) => (exerciseItem.exerciseId || exerciseItem.id) === exerciseId
+    );
     const current = Array.isArray(exercise?.sets) ? exercise.sets.length : 0;
     if (wanted > current) {
       for (let i = current; i < wanted; i++) {
@@ -86,14 +88,18 @@ const EditWorkoutPresenter = observer(function EditWorkoutRender({ model }) {
   }
 
   function onChangeExerciseRepsACB(exerciseId, reps) {
-    const exercise = rawExercises.find((ex) => (ex.exerciseId || ex.id) === exerciseId);
+    const exercise = rawExercises.find(
+      (exerciseItem) => (exerciseItem.exerciseId || exerciseItem.id) === exerciseId
+    );
     if (!exercise) return;
     exercise.reps = reps;
     trainingModel.updateWorkoutSummary && trainingModel.updateWorkoutSummary();
   }
 
   function onChangeExerciseWeightACB(exerciseId, weight) {
-    const exercise = rawExercises.find((ex) => (ex.exerciseId || ex.id) === exerciseId);
+    const exercise = rawExercises.find(
+      (exerciseItem) => (exerciseItem.exerciseId || exerciseItem.id) === exerciseId
+    );
     if (!exercise) return;
     exercise.weight = weight;
     trainingModel.updateWorkoutSummary && trainingModel.updateWorkoutSummary();
