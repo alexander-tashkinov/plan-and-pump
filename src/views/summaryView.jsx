@@ -27,14 +27,14 @@ export default function SummaryView(props) {
         </div>
       </div>
       <button
-        className="w-full px-4 py-3 rounded-2xl bg-amber-400 text-black font-semibold"
+        className="w-full px-4 py-3 rounded-2xl bg-amber-400 text-black font-semibold cursor-pointer"
         onClick={onCompleteWorkout}
         disabled={!onCompleteWorkout}
       >
         Complete
       </button>
       <button
-        className="w-full px-4 py-3 rounded-2xl bg-neutral-700 text-white font-semibold border border-neutral-600"
+        className="w-full px-4 py-3 rounded-2xl bg-neutral-700 text-white font-semibold border border-neutral-600 cursor-pointer"
         onClick={onResetWorkout}
         disabled={!onResetWorkout}
       >
