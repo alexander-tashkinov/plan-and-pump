@@ -9,7 +9,7 @@ import PlansPresenter from "./plansPresenter.jsx";
 import ProfilePresenter from "./profilePresenter.jsx";
 import { NavbarPresenter } from "./navbarPresenter.jsx";
 import { BrowserRouter, Routes, Route } from "react-router-dom"
-import { EditWorkoutPresenter } from "./editWorkoutPresenter.jsx";
+import EditWorkoutPresenter from "./editWorkoutPresenter.jsx";
 
 export const ReactRoot = function ReactRoot({ model }) {
   return (

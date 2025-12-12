@@ -149,4 +149,15 @@ export class TrainingModel {
             this.updateWorkoutSummary();
         }
     }
+
+    resetWorkout() {
+        resetSetIDCounter();
+        this.createEmptyWorkout();
+        this.updateWorkoutSummary();
+    }
+
+    setWorkoutName(name) {
+        if (!this.currentWorkout) return;
+        this.currentWorkout.name = name || null;
+    }
 }
