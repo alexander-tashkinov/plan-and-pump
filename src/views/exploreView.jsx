@@ -10,41 +10,44 @@ import {
 import searchImg from "../assets/images/search.png";
 
 export default function ExploreView(props) {
-  const {
-    query,
-    onQueryChange,
-    onSearch,
-    results,
-    isLoading,
-    error,
-    bodyParts = [],
-    selectedFilters = [],
-    onToggleFilter,
-    onAddExercise,
-  } = props;
+  // unpack props with simple names for readability
+  const query = props.query;
+  const onQueryChange = props.onQueryChange;
+  const onSearch = props.onSearch;
+  const results = props.results;
+  const isLoading = props.isLoading;
+  const error = props.error;
+  const bodyParts = props.bodyParts || [];
+  const selectedFilters = props.selectedFilters || [];
+  const onToggleFilter = props.onToggleFilter;
+  const onAddExercise = props.onAddExercise;
+  const onShowDetails = props.onShowDetails;
+  const detailsById = props.detailsById || {};
+  const detailsLoadingId = props.detailsLoadingId || null;
+  const detailModalId = props.detailModalId || null;
+  const onCloseDetails = props.onCloseDetails;
 
   function userSubmitACB(evt) {
     evt.preventDefault();
-    const func = onSearch;
-    func && func();
+    if (onSearch) onSearch();
   }
 
   function userQueryInputACB(evt) {
-    const func = onQueryChange;
-    func && func(evt.target.value);
+    if (onQueryChange) onQueryChange(evt.target.value);
   }
 
   function userBodyPartClickACB(partKey) {
-    const func = onToggleFilter;
-    func && func(partKey);
+    if (onToggleFilter) onToggleFilter(partKey);
   }
 
-  function userAddExerciseACB(exercise){
-    const func = onAddExercise;
-    func && func(exercise);
+  function userAddExerciseACB(exercise) {
+    if (onAddExercise) onAddExercise(exercise);
   }
 
   function renderResultCB(exercise) {
+    const exerciseId = String(exercise.id);
+    const isLoadingDetails = detailsLoadingId === exerciseId;
+
     return (
       <Card
         key={exercise.id}
@@ -71,12 +74,17 @@ export default function ExploreView(props) {
         </CardContent>
 
         <CardFooter className="flex flex-col gap-3 pt-0">
-          <button className="w-full rounded-full bg-yellow-500 text-black text-sm font-semibold py-2 hover:bg-yellow-400 transition cursor-pointer"
-          onClick={() => userAddExerciseACB(exercise)}>
+          <button
+            className="w-full rounded-full bg-yellow-500 text-black text-sm font-semibold py-2 hover:bg-yellow-400 transition cursor-pointer"
+            onClick={() => userAddExerciseACB(exercise)}
+          >
             Add
           </button>
-          <button className="w-full rounded-full bg-neutral-900 text-white text-sm font-semibold py-2 border border-neutral-700 hover:bg-neutral-800 transition cursor-pointer">
-            Details
+          <button
+            className="w-full rounded-full bg-neutral-900 text-white text-sm font-semibold py-2 border border-neutral-700 hover:bg-neutral-800 transition cursor-pointer"
+            onClick={() => onShowDetails && onShowDetails(exercise)}
+          >
+            {isLoadingDetails ? "Loading..." : "Details"}
           </button>
         </CardFooter>
       </Card>
@@ -160,6 +168,54 @@ export default function ExploreView(props) {
           {results && results.map(renderResultCB)}
         </div>
       </div>
+
+      {detailModalId ? (
+        <div
+          className="fixed inset-0 bg-black/70 flex items-center justify-center px-4 py-8 z-50"
+          onClick={onCloseDetails}
+        >
+          <div
+            className="w-full max-w-lg bg-neutral-900 text-white rounded-2xl border border-neutral-800 shadow-2xl p-6 relative"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              className="absolute top-3 right-3 text-neutral-300 hover:text-white cursor-pointer"
+              onClick={onCloseDetails}
+              aria-label="Close details"
+            >
+              ✕
+            </button>
+
+            <h2 className="text-2xl font-semibold mb-4 text-center">Exercise details</h2>
+
+            {detailsLoadingId === detailModalId && (
+              <div className="text-center text-neutral-200">Loading...</div>
+            )}
+
+            {detailsLoadingId !== detailModalId && detailModalId && detailsById[detailModalId] && !detailsById[detailModalId].error && (
+              <div className="space-y-3 text-sm leading-relaxed">
+                <div>
+                  <span className="font-semibold">Muscles: </span>
+                  {detailsById[detailModalId].muscles?.map?.((m) => m.name).join(", ") || "N/A"}
+                </div>
+                <div className="text-neutral-200 whitespace-pre-wrap">
+                  {detailsById[detailModalId].description
+                    ? detailsById[detailModalId].description.replace(/<[^>]+>/g, "")
+                    : "No description available."}
+                </div>
+              </div>
+            )}
+
+            {detailsLoadingId !== detailModalId && detailModalId && detailsById[detailModalId] && detailsById[detailModalId].error && (
+              <div className="text-center text-red-300">{detailsById[detailModalId].error}</div>
+            )}
+
+            {!detailsLoadingId && detailModalId && !detailsById[detailModalId] && (
+              <div className="text-center text-neutral-200">No details loaded.</div>
+            )}
+          </div>
+        </div>
+      ) : null}
     </div>
   );
 }

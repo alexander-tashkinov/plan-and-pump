@@ -9,6 +9,8 @@ import { placeholder,
         getDescriptionSnippet,
         keepOnlyExercisesWithPicturesCB
  } from "../utils/exploreUtils.js";
+import { fetchExerciseDetails } from "../utils/plansUtil.js";
+import { useState } from "react";
 
 function mapExerciseToViewModelACB(exercise) {
   const name = getEnglishName(exercise);
@@ -25,6 +27,9 @@ function mapExerciseToViewModelACB(exercise) {
 const ExplorePresenter = observer(function ExploreRender(props) {
   const trainingModel = props.model.training;
   const promiseState = trainingModel.searchPromiseState || {};
+  const [detailsById, setDetailsById] = useState({});
+  const [detailsLoadingId, setDetailsLoadingId] = useState(null);
+  const [detailModalId, setDetailModalId] = useState(null);
 
   function runSearchACB(base, filters) {
     // TEMPORARY: this search trigger/param assembly should sit in the model 
@@ -68,6 +73,23 @@ const ExplorePresenter = observer(function ExploreRender(props) {
     trainingModel.addExercise(exerciseViewModel.originalApiObject);
   }
 
+  async function onShowDetailsACB(exerciseViewModel) {
+    const exId = exerciseViewModel?.id;
+    if (!exId) return;
+    const key = String(exId);
+    setDetailModalId(key);
+    if (detailsById[key]) return;
+    setDetailsLoadingId(key);
+    try {
+      const data = await fetchExerciseDetails(exId);
+      setDetailsById((prev) => ({ ...prev, [key]: data }));
+    } catch (_err) {
+      setDetailsById((prev) => ({ ...prev, [key]: { error: "Could not load details" } }));
+    } finally {
+      setDetailsLoadingId(null);
+    }
+  }
+
   const rawResults = Array.isArray(promiseState.data)
     ? promiseState.data.slice(0, 20)
     : [];
@@ -95,6 +117,11 @@ const ExplorePresenter = observer(function ExploreRender(props) {
       results={results}
       isLoading={isLoading}
       error={error}
+      onShowDetails={onShowDetailsACB}
+      detailsById={detailsById}
+      detailsLoadingId={detailsLoadingId}
+      detailModalId={detailModalId}
+      onCloseDetails={() => setDetailModalId(null)}
     />
   );
 });
