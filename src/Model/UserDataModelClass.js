@@ -11,6 +11,7 @@ import {
   deleteDoc,
   query,
   orderBy,
+  updateDoc,
 } from 'firebase/firestore';
 import { db } from "../firebase/firebase";
 
@@ -51,6 +52,14 @@ export class UserDataModel{
             this.error = null;
             this.loading = false;
         }
+    };
+
+    getWorkout(workoutId){
+      return this.userWorkouts.find(workout => workout.id === workoutId);
+    };
+
+    getFavoriteWorkouts(){
+      return this.userWorkouts.filter(w => w.isFavorite);
     }
 
     saveWorkoutToFirebase = async (userId, workout) => {
@@ -61,6 +70,7 @@ export class UserDataModel{
         const now = new Date().toISOString();
         const payload = {
           ...workout,
+          isFavorite: workout.isFavorite ?? false,
           createdAt: workout.createdAt || now,
           updatedAt: now,
         };
@@ -102,7 +112,12 @@ export class UserDataModel{
     
         const workouts = [];
         querySnapshot.forEach((docSnap) => {
-          workouts.push({ id: docSnap.id, ...docSnap.data() });
+          const data = docSnap.data();
+          workouts.push({
+            id: docSnap.id,
+            isFavorite: data?.isFavorite ?? false,
+            ...data,
+          });
         });
     
         this.userWorkouts = workouts;
@@ -175,5 +190,32 @@ export class UserDataModel{
         return { success: false, error: error.message };
       }
     };
+    
+    /**
+     * Toggle or set favorite flag for a workout and persist to Firestore.
+     */
+    async setWorkoutFavorite(workoutId, isFavorite){
+      if(!this.currentUserId || !workoutId){
+        return { success: false, error: "Missing userId or workoutId" };
+      }
+
+      const workout = this.getWorkout(workoutId);
+      if (workout) {
+        workout.isFavorite = isFavorite;
+      }
+
+      try{
+        const workoutRef = doc(db, 'users', this.currentUserId, 'workouts', workoutId);
+        await updateDoc(workoutRef, {
+          isFavorite,
+          updatedAt: new Date().toISOString(),
+        });
+        return { success: true };
+      } catch(error){
+        console.error("Error updating favorite", error);
+        this.setErrorMessage(error.message);
+        return { success: false, error: error.message };
+      }
+    }
     
 }
