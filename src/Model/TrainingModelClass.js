@@ -95,6 +95,7 @@ export class TrainingModel {
         const newExercise = this.createExerciseInWorkout(exercise);
         this.currentWorkout.exercises.push(newExercise);
         this.updateWorkoutSummary();
+        this.addSet(newExercise.exerciseId, 0, 0);
         console.log("addExercise called");
     }
 
