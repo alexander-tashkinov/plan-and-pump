@@ -1,11 +1,13 @@
 //resolvePromise.js
+import { action } from "mobx";
+
 
 /**
  * Updates promiseState with the state of a promise
  * @param {*} prms A promise (or null)
  * @param {*} promiseState The state of the promise, an object containing the promise, data and error information
  */
-export function resolvePromise(prms, promiseState){
+export const resolvePromise = action(function resolvePromise(prms, promiseState){
     if(!prms){
         promiseState.promise = null;
         promiseState.data = null;
@@ -28,6 +30,7 @@ export function resolvePromise(prms, promiseState){
         promiseState.error = response;
     }
 
-    prms.then(dataACB).catch(errorACB);
+    prms.then(action(dataACB)).catch(action(errorACB));
 
 }
+);

@@ -9,7 +9,7 @@ import { generateSetID,
         } from "../utils/workoutUtil.js"
 import { searchExercises, getExerciseByID } from "../API/exerciseSource.js";
 import { resolvePromise } from "../utils/resolvePromise.js";
-import { getEnglishName } from "../utils/exploreUtils.js";
+import { getEnglishName, buildCombinedQuery } from "../utils/exploreUtils.js";
 
 export class TrainingModel {
     currentWorkout = null;
@@ -21,28 +21,25 @@ export class TrainingModel {
         this.currentWorkout = this.createEmptyWorkout();
     }
 
-    trainAgain(oldWorkout){
-        if(!oldWorkout){
-            return;
-        }
-        const newWorkout = {
-            ...oldWorkout,
-            id: generateWorkoutID(),
-            dateStarted: setDate(),
-            timeStarted: setTime(),
-            dateCompleted: null,
-            timeCompleted: null,
-            isCompleted: false,
-            summary: {...oldWorkout.summary},
-            exercises: structuredClone(oldWorkout.exercises)
-        };
+    runFullSearch(base, filters) {
+        const searchText = base ?? this.searchParams?.name__search ?? "";
+        const activeFilters = filters ?? this.searchParams?.filters ?? [];
+        const combinedQuery = buildCombinedQuery(searchText, activeFilters);
 
-        this.currentWorkout = newWorkout;
+        this.doSearch({
+            ...this.searchParams,
+            name__search: combinedQuery,
+            limit: 20,
+        });
     }
 
     doSearch(params) {
         let promise = searchExercises(params);
         return resolvePromise(promise, this.searchPromiseState);
+    }
+
+    setFilters(filters) {
+        this.searchParams.filters = filters;
     }
 
     setSearchString(string) {
@@ -166,10 +163,12 @@ export class TrainingModel {
             this.currentWorkout.isCompleted = true;
             this.currentWorkout.dateCompleted = setDate();
             this.currentWorkout.timeCompleted = setTime();
-            this.currentWorkout.name = generateWorkoutName(this.currentWorkout);
             resetSetIDCounter();
             this.updateWorkoutSummary();
             this.currentWorkout = this.createEmptyWorkout();
+            if (!this.currentWorkout.name) {
+                this.currentWorkout.name = generateWorkoutName(this.currentWorkout);
+            }
         }
     }
 
@@ -182,5 +181,24 @@ export class TrainingModel {
     setWorkoutName(name) {
         if (!this.currentWorkout) return;
         this.currentWorkout.name = name || null;
+    }
+    
+    trainAgain(oldWorkout){
+        if(!oldWorkout){
+            return;
+        }
+        const newWorkout = {
+            ...oldWorkout,
+            id: generateWorkoutID(),
+            dateStarted: setDate(),
+            timeStarted: setTime(),
+            dateCompleted: null,
+            timeCompleted: null,
+            isCompleted: false,
+            summary: {...oldWorkout.summary},
+            exercises: structuredClone(oldWorkout.exercises)
+        };
+
+        this.currentWorkout = newWorkout;
     }
 }
