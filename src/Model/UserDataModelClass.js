@@ -23,6 +23,7 @@ export class UserDataModel{
     loading = false;
     error = null;
     isLoggedIn = false;
+    authReady = false;
     currentUser = null;
     currentUserId = null;
     placeholderUsername = "Guest"; //PLACEHOLDER
@@ -49,6 +50,7 @@ export class UserDataModel{
      * Sets user, uid, and triggers loading/clearing workouts.
      */
     setCurrentUser(user){
+        this.authReady = true;
         this.currentUser = user;
         this.currentUserId = user?.uid || null;
         this.isLoggedIn = !!user;
