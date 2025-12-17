@@ -3,14 +3,20 @@
 // Root component wiring presenters/views
 
 import "../style.css";
+import { observer } from "mobx-react-lite";
 import HomePresenter from "./homePresenter.jsx";
 import ExplorePresenter from "./explorePresenter.jsx";
 import ProfilePresenter from "./profilePresenter.jsx";
 import { NavbarPresenter } from "./navbarPresenter.jsx";
 import { BrowserRouter, Routes, Route } from "react-router-dom"
 import EditWorkoutPresenter from "./editWorkoutPresenter.jsx";
+import { SuspenseView } from "../views/suspenseView.jsx";
 
-export const ReactRoot = function ReactRoot({ model }) {
+export const ReactRoot = observer(function ReactRoot({ model }) {
+  if (!model?.firebase?.authReady) {
+    return <SuspenseView promise={true} />;
+  }
+
   return (
     <BrowserRouter>
       <NavbarPresenter model = {model}/>
@@ -23,4 +29,4 @@ export const ReactRoot = function ReactRoot({ model }) {
       </Routes>
     </BrowserRouter>
   );
-};
+});

@@ -8,6 +8,7 @@ import {
   CardTitle,
 } from "../components/actionCard.jsx";
 import searchImg from "../assets/images/search.png";
+import { SuspenseView } from "./suspenseView.jsx";
 
 export default function ExploreView(props) {
   // unpack props with simple names for readability
@@ -156,8 +157,10 @@ export default function ExploreView(props) {
         {bodyParts && bodyParts.map(renderBodyPartCB)}
       </div>
 
-      {isLoading && <div>Loading exercises.</div>}
-      {error && <div>Error: {error}</div>}
+      {isLoading || error ? (
+        <SuspenseView promise={isLoading} error={error} /> // ligger här inne i viewn istället för inne i presenter för bättre UX
+                                                           // då filter och sökningen är kvar medan laddningsindikatorn visas
+      ) : null}                                           
       {!isLoading && !error && results?.length === 0 && (
         <div>No exercises found.</div>
       )}
@@ -188,9 +191,9 @@ export default function ExploreView(props) {
 
             <h2 className="text-2xl font-semibold mb-4 text-center">Exercise details</h2>
 
-            {detailsLoadingId === detailModalId && (
-              <div className="text-center text-neutral-200">Loading...</div>
-            )}
+            {detailsLoadingId === detailModalId ? (
+              <SuspenseView promise={true} />
+            ) : null}
 
             {detailsLoadingId !== detailModalId && detailModalId && detailsById[detailModalId] && !detailsById[detailModalId].error && (
               <div className="space-y-3 text-sm leading-relaxed">
@@ -207,11 +210,15 @@ export default function ExploreView(props) {
             )}
 
             {detailsLoadingId !== detailModalId && detailModalId && detailsById[detailModalId] && detailsById[detailModalId].error && (
-              <div className="text-center text-red-300">{detailsById[detailModalId].error}</div>
+              <div className="text-center">
+                <SuspenseView error={detailsById[detailModalId].error} />
+              </div>
             )}
 
             {!detailsLoadingId && detailModalId && !detailsById[detailModalId] && (
-              <div className="text-center text-neutral-200">No details loaded.</div>
+              <div className="text-center">
+                <SuspenseView noDataText="No details loaded." />
+              </div>
             )}
           </div>
         </div>
