@@ -32,18 +32,7 @@ const ExplorePresenter = observer(function ExploreRender(props) {
   const [detailModalId, setDetailModalId] = useState(null);
 
   function runSearchACB(base, filters) {
-    // TEMPORARY: this search trigger/param assembly should sit in the model 
-    const searchText = base ?? trainingModel.searchParams?.name__search ?? "";
-    const activeFilters = filters ?? trainingModel.searchParams?.filters ?? [];
-    const combinedQuery = buildCombinedQuery(searchText, activeFilters);
-
-    trainingModel.setSearchString(searchText);
-    trainingModel.searchParams.filters = activeFilters;
-    trainingModel.doSearch({
-      ...trainingModel.searchParams,
-      name__search: combinedQuery,
-      limit: 20,
-    });
+    trainingModel.runFullSearch(base, filters);
   }
 
   function onQueryChangeACB(newText) {
@@ -60,7 +49,7 @@ const ExplorePresenter = observer(function ExploreRender(props) {
       ? current.filter((key) => key !== partKey)
       : [...current, partKey];
 
-    trainingModel.searchParams.filters = next;
+    trainingModel.setFilters(next);
     runSearchACB(trainingModel.searchParams?.name__search, next);
   }
 

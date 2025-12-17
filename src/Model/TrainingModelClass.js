@@ -21,30 +21,17 @@ export class TrainingModel {
         this.currentWorkout = this.createEmptyWorkout();
     }
 
-    trainAgain(oldWorkout){
-        if(!oldWorkout){
-            return;
-        }
-        const newWorkout = {
-            ...oldWorkout,
-            id: generateWorkoutID(),
-            dateStarted: setDate(),
-            timeStarted: setTime(),
-            dateCompleted: null,
-            timeCompleted: null,
-            isCompleted: false,
-            summary: {...oldWorkout.summary},
-            exercises: structuredClone(oldWorkout.exercises)
-        };
 
-        this.currentWorkout = newWorkout;
-    }
 
     doSearch(params) {
         let promise = searchExercises(params);
         return resolvePromise(promise, this.searchPromiseState);
     }
 
+    setFilters(filters) {
+        this.searchParams.filters = filters;
+    }
+    
     setSearchString(string) {
         this.searchParams.name__search = string;
     }
@@ -182,5 +169,23 @@ export class TrainingModel {
     setWorkoutName(name) {
         if (!this.currentWorkout) return;
         this.currentWorkout.name = name || null;
+    }
+        trainAgain(oldWorkout){
+        if(!oldWorkout){
+            return;
+        }
+        const newWorkout = {
+            ...oldWorkout,
+            id: generateWorkoutID(),
+            dateStarted: setDate(),
+            timeStarted: setTime(),
+            dateCompleted: null,
+            timeCompleted: null,
+            isCompleted: false,
+            summary: {...oldWorkout.summary},
+            exercises: structuredClone(oldWorkout.exercises)
+        };
+
+        this.currentWorkout = newWorkout;
     }
 }
