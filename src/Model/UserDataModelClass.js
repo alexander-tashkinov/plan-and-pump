@@ -67,6 +67,8 @@ export class UserDataModel{
         if (!userId) throw new Error('Cannot save workout without userId');
         if (!workout?.id) throw new Error('Workout is missing an id');
 
+        const userIdStr = String(userId);
+        const workoutIdStr = String(workout.id);
         const now = new Date().toISOString();
         const payload = {
           ...workout,
@@ -75,7 +77,7 @@ export class UserDataModel{
           updatedAt: now,
         };
 
-        const workoutRef = doc(db, 'users', userId, 'workouts', workout.id);
+        const workoutRef = doc(db, 'users', userIdStr, 'workouts', workoutIdStr);
         await setDoc(workoutRef, payload, { merge: true });
 
         return { success: true, data: payload };
@@ -205,7 +207,13 @@ export class UserDataModel{
       }
 
       try{
-        const workoutRef = doc(db, 'users', this.currentUserId, 'workouts', workoutId);
+        const workoutRef = doc(
+          db,
+          'users',
+          String(this.currentUserId),
+          'workouts',
+          String(workoutId)
+        );
         await updateDoc(workoutRef, {
           isFavorite,
           updatedAt: new Date().toISOString(),

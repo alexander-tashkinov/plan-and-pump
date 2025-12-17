@@ -114,6 +114,10 @@ const EditWorkoutPresenter = observer(function EditWorkoutRender({ model }) {
   }
 
   function onCompleteWorkoutACB() {
+    if (!userId) {
+      firebase.setErrorMessage && firebase.setErrorMessage("You must be logged in to save workouts.");
+      return;
+    }
     trainingModel.completeWorkout();
     firebase.saveWorkoutToFirebase(userId, workout);
   }
