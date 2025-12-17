@@ -169,6 +169,7 @@ export class TrainingModel {
             this.currentWorkout.name = generateWorkoutName(this.currentWorkout);
             resetSetIDCounter();
             this.updateWorkoutSummary();
+            this.currentWorkout = this.createEmptyWorkout();
         }
     }
 
