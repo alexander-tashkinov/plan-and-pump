@@ -1,5 +1,5 @@
 export default function SummaryView(props) {
-  const totals = props.totals || {};
+  const totals = props.summary || {};
   const onCompleteWorkout = props.onCompleteWorkout;
   const onResetWorkout = props.onResetWorkout;
   if (!props.workout) return null;
