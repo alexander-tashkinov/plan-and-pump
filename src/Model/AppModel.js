@@ -1,4 +1,14 @@
 //src/Model/AppModel.js
+
+
+import { TrainingModel } from "./TrainingModelClass"
+import { UserDataModel } from "./UserDataModelClass"
+
+export const appModel = {
+    training: new TrainingModel(),
+    firebase: new UserDataModel(),
+}
+
 //Förslag: samla alla modeller i en övergripande modell som
 // sedan skickas till Persistence. Via reaktioner kan vi sedan styra
 // vad som ska sparas när något i modellerna ändras.
@@ -19,17 +29,5 @@
 //Detta sköts genom funktioner importerade till AuthPresenter från firebaseAuth.js
 
 //Vid tex tillagd övning i träningspasset:
-// Vid tryck på lägg till övning i vyn:
-// Anropas en funktion i presentern som anropar 
-// props.training.addExerciseToCurrentWorkout(exercise)
 
-//Mackan
-
-
-import { TrainingModel } from "./TrainingModelClass"
-import { UserDataModel } from "./UserDataModelClass"
-
-export const appModel = {
-    training: new TrainingModel(),
-    firebase: new UserDataModel(),
-}
+//AppModel.js
