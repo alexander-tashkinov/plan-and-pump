@@ -2,7 +2,6 @@ import { observer } from "mobx-react-lite";
 import ExploreView from "../views/exploreView.jsx";
 import { BODY_PARTS } from "../constants/bodyParts.js";
 import { placeholder,
-        buildCombinedQuery,
         getEnglishName,
         getExerciseType,
         getDisplayImage,
