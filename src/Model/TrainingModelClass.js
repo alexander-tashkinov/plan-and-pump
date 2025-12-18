@@ -5,7 +5,8 @@ import { generateSetID,
          resetSetIDCounter,
          generateWorkoutID,
          generateWorkoutSummary,
-         generateWorkoutName
+         generateWorkoutName,
+         setSetIDCounter
         } from "../utils/workoutUtil.js"
 import { searchExercises, getExerciseByID } from "../API/exerciseSource.js";
 import { resolvePromise } from "../utils/resolvePromise.js";
@@ -76,6 +77,45 @@ export class TrainingModel {
 
         this.currentWorkout = workout;
         return workout;
+    }
+
+    applyDraftWorkout(workout){
+        if (!workout || typeof workout !== "object") {
+            this.currentWorkout = this.createEmptyWorkout();
+            return;
+        }
+
+        this.currentWorkout = workout;
+        if (!Array.isArray(this.currentWorkout.exercises)) {
+            this.currentWorkout.exercises = [];
+        }
+        if (typeof this.currentWorkout.isFavorite !== "boolean") {
+            this.currentWorkout.isFavorite = false;
+        }
+        if (!this.currentWorkout.summary) {
+            this.updateWorkoutSummary();
+        }
+
+        const maxSetId = this.findMaxSetId(this.currentWorkout);
+        if (maxSetId > 0) {
+            setSetIDCounter(maxSetId);
+        }
+    }
+
+    findMaxSetId(workout){
+        if (!workout || !Array.isArray(workout.exercises)) return 0;
+        let max = 0;
+        for (let i = 0; i < workout.exercises.length; i++) {
+            const exercise = workout.exercises[i];
+            const sets = Array.isArray(exercise?.sets) ? exercise.sets : [];
+            for (let j = 0; j < sets.length; j++) {
+                const id = Number(sets[j]?.setID);
+                if (Number.isFinite(id) && id > max) {
+                    max = id;
+                }
+            }
+        }
+        return max;
     }
 
     updateWorkoutSummary(){

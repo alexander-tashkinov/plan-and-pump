@@ -9,7 +9,7 @@ import { placeholder,
         keepOnlyExercisesWithPicturesCB
  } from "../utils/exploreUtils.js";
 import { fetchExerciseDetails } from "../utils/plansUtil.js";
-import { useState } from "react";
+import { useRef, useState } from "react";
 
 function mapExerciseToViewModelACB(exercise) {
   const name = getEnglishName(exercise);
@@ -29,9 +29,15 @@ const ExplorePresenter = observer(function ExploreRender(props) {
   const [detailsById, setDetailsById] = useState({});
   const [detailsLoadingId, setDetailsLoadingId] = useState(null);
   const [detailModalId, setDetailModalId] = useState(null);
+  const didInitSearchRef = useRef(false);
 
-  function runSearchACB(base, filters) {
+  function runSearchACB(base, filters, options = {}) {
+    const { persist = true } = options;
     trainingModel.runFullSearch(base, filters);
+    if (!persist) return;
+    if (props?.model?.firebase?.currentUserId) {
+      props.model.firebase.saveExploreUiState(trainingModel.searchParams);
+    }
   }
 
   function onQueryChangeACB(newText) {
@@ -53,8 +59,13 @@ const ExplorePresenter = observer(function ExploreRender(props) {
   }
 
   // TEMPORARY: explore starts with a blank search
-  if (!promiseState.promise && !promiseState.data && !promiseState.error) {
-    runSearchACB("");
+  if (!promiseState.promise && !promiseState.data && !promiseState.error && !didInitSearchRef.current) {
+    didInitSearchRef.current = true;
+    runSearchACB(
+      trainingModel.searchParams?.name__search ?? "",
+      trainingModel.searchParams?.filters ?? [],
+      { persist: false }
+    );
   }
 
   function onAddExerciseACB(exerciseViewModel){

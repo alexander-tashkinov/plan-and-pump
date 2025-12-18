@@ -13,6 +13,7 @@ import {
   query,
   orderBy,
   updateDoc,
+  onSnapshot,
 } from 'firebase/firestore';
 import { db } from "../firebase/firebase";
 
@@ -69,6 +70,82 @@ export class UserDataModel{
     };
 
     
+
+    // ----------------------------
+    // Cross-device state (Firestore)
+    // ----------------------------
+
+    async saveExploreUiState(searchParams, userId = this.currentUserId){
+      if(!userId) return { success: false, error: "Missing userId" };
+      try{
+        const ref = doc(db, 'users', String(userId), 'appState', 'ui');
+        await setDoc(
+          ref,
+          {
+            searchParams: searchParams ?? {},
+            updatedAt: new Date().toISOString(),
+          },
+          { merge: true }
+        );
+        return { success: true };
+      } catch(error){
+        console.error("Error saving UI state", error);
+        this.setErrorMessage(error.message);
+        return { success: false, error: error.message };
+      }
+    }
+
+    async saveDraftWorkout(currentWorkout, userId = this.currentUserId){
+      if(!userId) return { success: false, error: "Missing userId" };
+      try{
+        const ref = doc(db, 'users', String(userId), 'appState', 'draftWorkout');
+        await setDoc(
+          ref,
+          {
+            currentWorkout: currentWorkout ?? null,
+            updatedAt: new Date().toISOString(),
+          },
+          { merge: true }
+        );
+        return { success: true };
+      } catch(error){
+        console.error("Error saving draft workout", error);
+        this.setErrorMessage(error.message);
+        return { success: false, error: error.message };
+      }
+    }
+
+    subscribeExploreUiState(userId, onChange, onError){
+      if(!userId) return () => {};
+      const ref = doc(db, 'users', String(userId), 'appState', 'ui');
+      return onSnapshot(
+        ref,
+        (snap) => {
+          const data = snap.data();
+          onChange && onChange(data?.searchParams ?? null);
+        },
+        (error) => {
+          this.setErrorMessage(error.message);
+          onError && onError(error);
+        }
+      );
+    }
+
+    subscribeDraftWorkout(userId, onChange, onError){
+      if(!userId) return () => {};
+      const ref = doc(db, 'users', String(userId), 'appState', 'draftWorkout');
+      return onSnapshot(
+        ref,
+        (snap) => {
+          const data = snap.data();
+          onChange && onChange(data?.currentWorkout ?? null);
+        },
+        (error) => {
+          this.setErrorMessage(error.message);
+          onError && onError(error);
+        }
+      );
+    }
 
     saveWorkoutToFirebase = async (userId, workout) => {
       console.log("Firestore app:", db.app.options.projectId);
