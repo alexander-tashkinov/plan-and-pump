@@ -56,6 +56,14 @@ export function resetSetIDCounter(){
     setCounter = 0;
 }
 
+// Used when restoring a persisted workout so new sets keep unique ids.
+export function setSetIDCounter(nextValue){
+    const value = Number(nextValue);
+    if(Number.isFinite(value) && value >= 0){
+        setCounter = value;
+    }
+}
+
 /**
  * Creates a summary for a given workout
  * @param {*} workout 
