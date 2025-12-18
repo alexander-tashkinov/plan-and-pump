@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { observer } from "mobx-react-lite";
 import { HistoryView } from "../views/historyView.jsx";
 import PlanView from "../views/planView.jsx";
+import { HistoryViewDetailed } from "../views/historyViewDetailed.jsx";
 import {
   fetchExerciseDetails,
   fetchMissingExerciseImages,
@@ -202,7 +203,7 @@ const ProfilePresenter = observer(function ProfilePresenter({ model }) {
 
   return (
     <>
-      <HistoryView
+      <HistoryViewDetailed
         userId={userId}
         workouts={workouts}
         isLoading={isLoading}
