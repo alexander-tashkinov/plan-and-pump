@@ -49,7 +49,7 @@ export class UserDataModel{
      * Keep auth state in sync with Firebase listener.
      * Sets user, uid, and triggers loading/clearing workouts.
      */
-    setCurrentUser(user){
+    async setCurrentUser(user){
         this.authReady = true;
         this.currentUser = user;
         this.currentUserId = user?.uid || null;
@@ -57,18 +57,22 @@ export class UserDataModel{
         this.placeholderUsername = user?.displayName || user?.email || "Guest";
 
         if (this.currentUserId) {
-            this.getUserWorkouts(this.currentUserId);
+            await this.getUserWorkouts(this.currentUserId);
         } else {
             this.userWorkouts = [];
             this.userProfile = {};
             this.error = null;
             this.loading = false;
         }
+        console.log("setCurrentUser called", this.currentUserId);
+        console.log("userWorkouts length:", this.userWorkouts.length);
     };
 
     
 
     saveWorkoutToFirebase = async (userId, workout) => {
+      console.log("Firestore app:", db.app.options.projectId);
+      console.log("saveWorkoutToFirebase called");
       try {
         if (!userId) throw new Error('Cannot save workout without userId');
         if (!workout?.id) throw new Error('Workout is missing an id');
@@ -82,8 +86,9 @@ export class UserDataModel{
           createdAt: workout.createdAt || now,
           updatedAt: now,
         };
-
+        console.log("before saving workout:", payload);
         const workoutRef = doc(db, 'users', userIdStr, 'workouts', workoutIdStr);
+        console.log("Saving workout to:", workoutRef.path);
         await setDoc(workoutRef, payload, { merge: true });
 
         return { success: true, data: payload };
@@ -100,42 +105,55 @@ export class UserDataModel{
      * @returns 
      */
   getUserWorkouts = async (userId) => {
+    console.log("getUserWorkouts called");
+    
     runInAction(() => {
       this.loading = true;
+      this.error = null;
     });
 
-    try{
+    try { {
       if (!userId) throw new Error('Cannot fetch workouts without userId');
-      const workoutsRef = collection(db, 'users', userId, 'workouts');
-      let querySnapshot;
-      try {
-        querySnapshot = await getDocs(query(workoutsRef, orderBy('date', 'desc')));
-      } catch {
-        try {
-          querySnapshot = await getDocs(query(workoutsRef, orderBy('createdAt', 'desc')));
-        } catch {
-          querySnapshot = await getDocs(workoutsRef);
-        }
-      }
-      const workouts = querySnapshot.docs.map((docSnap) => ({
-        id: docSnap.id,
-        isFavorite: docSnap.data()?.isFavorite ?? false,
-        ...docSnap.data(),
-      }));
-      runInAction(() => {
-        this.userWorkouts = workouts;
-        this.loading = false;
-      });
-
-      return{success: true, data: workouts};
-    } catch (error) {
-      console.error('Error fetching workouts:', error);
-      runInAction(() => {
-        this.setErrorMessage(error.message);
-        this.loading = false;
-      });
-      return { success: false, error: error.message };
     }
+
+    const workoutsRef = collection(db, 'users', userId, 'workouts');
+    console.log("Fetching workouts from:", workoutsRef.path);
+
+    const q = query(workoutsRef, orderBy('createdAt', 'desc'));
+    const querySnapshot = await getDocs(q);
+
+    console.log("Docs found:", querySnapshot.size);
+    querySnapshot.forEach((docSnap) => {
+      console.log("Doc id:", docSnap.id, "data:", docSnap.data());
+    });
+
+    const workouts = querySnapshot.docs.map((docSnap) => {
+      const data = docSnap.data();
+      return {
+        id: docSnap.id,
+        isFavorite: data?.isFavorite ?? false,
+        ...data,
+      };
+    });
+
+    runInAction(() => {
+      this.userWorkouts = workouts;
+      this.loading = false;
+    });
+
+    return { success: true, data: workouts };
+
+  } catch (error) {
+    console.error("Error fetching workouts:", error);
+
+    runInAction(() => {
+      this.setErrorMessage(error.message);
+      this.loading = false;
+      this.userWorkouts = [];
+    });
+
+    return { success: false, error: error.message };
+  } 
   };
 
     /**
