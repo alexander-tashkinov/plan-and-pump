@@ -6,7 +6,8 @@ import { generateSetID,
          generateWorkoutID,
          generateWorkoutSummary,
          generateWorkoutName,
-         setSetIDCounter
+         setSetIDCounter,
+         generateDefaultWorkoutName
         } from "../utils/workoutUtil.js"
 import { searchExercises, getExerciseByID } from "../API/exerciseSource.js";
 import { resolvePromise } from "../utils/resolvePromise.js";
@@ -62,7 +63,7 @@ export class TrainingModel {
             dateCompleted: null,
             timeStarted: setTime(),
             timeCompleted: null,
-            name: null,
+            name: generateDefaultWorkoutName(),
             exercises: [],
             isCompleted: false,
             isFavorite: false,

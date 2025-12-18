@@ -34,6 +34,16 @@ export function generateWorkoutName(workout){
 };
 
 /**
+ * Generates a default workout name based on the day of the week
+ * eg. "Monday Workout", "Friday Workout"
+ * @returns string
+ */
+export function generateDefaultWorkoutName() {
+    const day = new Date().toLocaleDateString('en-US', { weekday: 'long' });
+    return `${day} Workout`;
+}
+
+/**
 * @author marcwes
 * Generates a unique workout ID.
 * TODO: implement, needs to be unique across all workouts, for now timestamp.
