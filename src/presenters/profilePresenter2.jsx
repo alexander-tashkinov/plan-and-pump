@@ -2,6 +2,7 @@ import { observer } from "mobx-react-lite";
 import { HistoryViewDetailed } from "../views/historyViewDetailed";
 import { EarlierWorkoutView } from "../views/earlierWorkoutView";
 import { use, useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 const ProfilePresenter2 = observer(function ProfilePresenter2({ model }) {
     const firebase = model.firebase;
@@ -10,8 +11,10 @@ const ProfilePresenter2 = observer(function ProfilePresenter2({ model }) {
     const workouts = firebase.userWorkouts;
     const isLoading = firebase.loading;
     const error = firebase.error;
-
-
+    const navigate = useNavigate();
+    
+    
+    const [isTrainingAgain, setIsTrainingAgain] = useState(false);
     const [selectedWorkout, setSelectedWorkout] = useState(null);
     const [isDeleting, setIsDeleting] = useState(false);
 
@@ -54,8 +57,13 @@ const ProfilePresenter2 = observer(function ProfilePresenter2({ model }) {
         setSelectedWorkout(null);
     }
 
-    function trainAgainACB() {
-        trainingModel.trainAgain(selectedWorkout);
+    function trainAgainACB(workout) {
+        if (!workout) return;
+
+        setIsTrainingAgain(true);
+       
+        trainingModel.trainAgain(workout);
+        navigate("/edit");
     }
 
     return (
@@ -78,6 +86,7 @@ const ProfilePresenter2 = observer(function ProfilePresenter2({ model }) {
               onTrainAgain={trainAgainACB}
               onDelete={deleteWorkoutFromFirebaseACB}
               isDeleting={isDeleting}
+              isTrainingAgain={isTrainingAgain}
             />
           </div>
         </div>

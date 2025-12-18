@@ -1,9 +1,8 @@
 export function EarlierWorkoutView(props) {
     const workout = props.workout;
     const onGoBack = props.onGoBack;
-    const onTrainAgain = props.onTrainAgain;
     const isDeleting = props.isDeleting;
-    const onDelete = props.onDelete;
+    const isTrainingAgain = props.isTrainingAgain;
 
     function setRowCB(set, setIndex) {
         return (
@@ -58,6 +57,7 @@ export function EarlierWorkoutView(props) {
         <div className="flex justify-between mt-8">
             <button
                 onClick={onTrainAgainClickACB}
+                disabled={isTrainingAgain}
                 className="px-4 py-2 rounded-2xl bg-amber-400 text-black font-semibold"
             >Train Again
             </button>
