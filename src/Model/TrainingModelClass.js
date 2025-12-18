@@ -225,6 +225,7 @@ export class TrainingModel {
     }
     
     trainAgain(oldWorkout){
+        console.log("trainAgain called");
         if(!oldWorkout){
             return;
         }
@@ -237,7 +238,10 @@ export class TrainingModel {
             timeCompleted: null,
             isCompleted: false,
             summary: {...oldWorkout.summary},
-            exercises: structuredClone(oldWorkout.exercises)
+            exercises: oldWorkout.exercises.map(ex => ({
+            ...ex,
+            sets: ex.sets ? ex.sets.map(set => ({ ...set })) : [],
+        })),
         };
 
         this.currentWorkout = newWorkout;

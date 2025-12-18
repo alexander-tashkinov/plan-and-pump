@@ -199,11 +199,6 @@ export class UserDataModel{
     const q = query(workoutsRef, orderBy('createdAt', 'desc'));
     const querySnapshot = await getDocs(q);
 
-    console.log("Docs found:", querySnapshot.size);
-    querySnapshot.forEach((docSnap) => {
-      console.log("Doc id:", docSnap.id, "data:", docSnap.data());
-    });
-
     const workouts = querySnapshot.docs.map((docSnap) => {
       const data = docSnap.data();
       return {
@@ -240,10 +235,11 @@ export class UserDataModel{
      * @returns 
      */
     deleteWorkoutFromFirebase = async (userId, workoutId) => {
+      console.log("deleteWorkoutFromFirebase called with", userId, workoutId);
       try {
         if (!userId) throw new Error('Cannot delete workout without userId');
         if (!workoutId) throw new Error('Workout id missing');
-        const workoutRef = doc(db, 'users', userId, 'workouts', workoutId);
+        const workoutRef = doc(db, 'users', String(userId), 'workouts', String(workoutId));
         await deleteDoc(workoutRef);
         return { success: true };
       } catch (error) {
