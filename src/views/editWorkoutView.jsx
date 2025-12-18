@@ -1,11 +1,25 @@
 import { useState } from "react";
 
+// Övning som lagts till inget ändrat: (tomt set läggs till automatiskt i modellen nu)
+// Övningens namn
+// 1.       0 reps    0 kg    "Remove" knapp
+// "+ Add Set" knapp
+
+//Efter "Add Set" knapp tryckt:
+// Övningens namn
+// 1.       0 reps    0 kg    "Remove" knapp
+// 2.       0 reps    0 kg    "Remove" knapp
+// "+ Add Set" knapp
+
+//Ändring av reps/weight på set: anropa de ACB:er som skickas in via props.
+// Om någon ny metod som ändrar state behövs måste de läggas till i modellen som en action.
+
 export default function EditWorkoutView(props) {
   const workout = props.workout;
   const exercises = Array.isArray(props.exercises) ? props.exercises : [];
   const loadingWorkout = props.loadingWorkout;
   const error = props.error;
-  const onRenameWorkout = props.onRenameWorkout;
+  const onRenameWorkout = props.onRenameWorkout; 
   const [editing, setEditing] = useState(null);
 
   function startEdit(field, exerciseId) {

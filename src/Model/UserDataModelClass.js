@@ -2,6 +2,7 @@
 // dem observable + kunna lägga till dem i Appmodel
 // Alex har skrivit metoderna
 import { makeAutoObservable } from "mobx"
+import { runInAction } from "mobx";
 import {
   collection,
   doc,
@@ -32,8 +33,17 @@ export class UserDataModel{
         makeAutoObservable(this);
     }
 
+    //HELPER METHODS
     setErrorMessage(message){
         this.error = message;
+    }
+
+    getWorkout(workoutId){
+      return this.userWorkouts.find(workout => workout.id === workoutId);
+    };
+
+    getFavoriteWorkouts(){
+      return this.userWorkouts.filter(w => w.isFavorite);
     }
 
     /**
@@ -57,13 +67,7 @@ export class UserDataModel{
         }
     };
 
-    getWorkout(workoutId){
-      return this.userWorkouts.find(workout => workout.id === workoutId);
-    };
-
-    getFavoriteWorkouts(){
-      return this.userWorkouts.filter(w => w.isFavorite);
-    }
+    
 
     // ----------------------------
     // Cross-device state (Firestore)
@@ -173,47 +177,43 @@ export class UserDataModel{
      * @returns 
      */
   getUserWorkouts = async (userId) => {
-        this.loading = true;
-      try {
-        if (!userId) throw new Error('Cannot fetch workouts without userId');
-        const workoutsRef = collection(db, 'users', userId, 'workouts');
-        let querySnapshot;
+    runInAction(() => {
+      this.loading = true;
+    });
 
+    try{
+      if (!userId) throw new Error('Cannot fetch workouts without userId');
+      const workoutsRef = collection(db, 'users', userId, 'workouts');
+      let querySnapshot;
+      try {
+        querySnapshot = await getDocs(query(workoutsRef, orderBy('date', 'desc')));
+      } catch {
         try {
-          const byDate = query(workoutsRef, orderBy('date', 'desc'));
-          querySnapshot = await getDocs(byDate);
-        } catch (_err) {
-          try {
-            const byCreated = query(workoutsRef, orderBy('createdAt', 'desc'));
-            querySnapshot = await getDocs(byCreated);
-          } catch (__err) {
-            querySnapshot = await getDocs(workoutsRef);
-          }
+          querySnapshot = await getDocs(query(workoutsRef, orderBy('createdAt', 'desc')));
+        } catch {
+          querySnapshot = await getDocs(workoutsRef);
         }
-    
-        const workouts = [];
-        querySnapshot.forEach((docSnap) => {
-          const data = docSnap.data();
-          workouts.push({
-            id: docSnap.id,
-            isFavorite: data?.isFavorite ?? false,
-            ...data,
-          });
-        });
-    
+      }
+      const workouts = querySnapshot.docs.map((docSnap) => ({
+        id: docSnap.id,
+        isFavorite: docSnap.data()?.isFavorite ?? false,
+        ...docSnap.data(),
+      }));
+      runInAction(() => {
         this.userWorkouts = workouts;
         this.loading = false;
+      });
 
-        return{success: true, data: workouts};
-
-      } catch (error) {
-        console.error('Error fetching workouts:', error);
+      return{success: true, data: workouts};
+    } catch (error) {
+      console.error('Error fetching workouts:', error);
+      runInAction(() => {
         this.setErrorMessage(error.message);
-        return { success: false, error: error.message };
-      } finally {
         this.loading = false;
-      }
-    };
+      });
+      return { success: false, error: error.message };
+    }
+  };
 
     /**
      * Deletes a workout from the users firebase doc
@@ -230,7 +230,7 @@ export class UserDataModel{
         return { success: true };
       } catch (error) {
         console.error('Error deleting workout:', error);
-        this.setErrorMessage(error.message);
+        runInAction(() => this.setErrorMessage(error.message));
         return { success: false, error: error.message };
       }
     };
@@ -249,7 +249,7 @@ export class UserDataModel{
         return { success: true };
       } catch (error) {
         console.error('Error saving user profile:', error);
-        this.setErrorMessage(error.message);
+        runInAction(() => this.setErrorMessage(error.message));
         return { success: false, error: error.message };
       }
     };
@@ -280,10 +280,10 @@ export class UserDataModel{
         return { success: false, error: "Missing userId or workoutId" };
       }
 
+      runInAction(() => {
       const workout = this.getWorkout(workoutId);
-      if (workout) {
-        workout.isFavorite = isFavorite;
-      }
+      if (workout) workout.isFavorite = isFavorite;
+      });
 
       try{
         const workoutRef = doc(
@@ -300,7 +300,7 @@ export class UserDataModel{
         return { success: true };
       } catch(error){
         console.error("Error updating favorite", error);
-        this.setErrorMessage(error.message);
+        runInAction(() => this.setErrorMessage(error.message));
         return { success: false, error: error.message };
       }
     }
