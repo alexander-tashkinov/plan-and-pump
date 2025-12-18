@@ -132,6 +132,12 @@ export class TrainingModel {
     }
 
     addExercise(exercise) {
+        const exists = this.currentWorkout.exercises.some(ex => ex.exerciseId === exercise.id);
+            if (exists) {
+                console.log("Exercise already exists in workout:", exercise.exerciseName);
+                return;
+            }
+
         const newExercise = this.createExerciseInWorkout(exercise);
         this.currentWorkout.exercises.push(newExercise);
         this.updateWorkoutSummary();

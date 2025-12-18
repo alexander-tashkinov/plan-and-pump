@@ -1,4 +1,4 @@
-export function EarlierWorkoutView(props) {
+export default function EarlierWorkoutView(props) {
     const workout = props.workout;
     const onGoBack = props.onGoBack;
     const isDeleting = props.isDeleting;
@@ -78,3 +78,4 @@ export function EarlierWorkoutView(props) {
         </div>
     );
 }
+export { EarlierWorkoutView };

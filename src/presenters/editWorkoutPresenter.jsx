@@ -1,5 +1,5 @@
 import { observer } from "mobx-react-lite";
-import EditWorkoutView from "../views/editWorkoutView";
+import EditWorkoutView2 from "../views/editWorkoutView2";
 import SummaryView from "../views/summaryView";
 
 const EditWorkoutPresenter = observer(function EditWorkoutRender({ model }) {
@@ -49,11 +49,10 @@ const EditWorkoutPresenter = observer(function EditWorkoutRender({ model }) {
 
   return (
     <div className="max-w-6xl mx-auto text-white grid lg:grid-cols-[1.6fr_1fr] gap-6">
-      <EditWorkoutView
+      <EditWorkoutView2
         workout={workout}
         exercises={exercises}
         onAddSet={onAddSetACB}
-        onSetCount={onSetCountACB}
         onRemoveSet={onRemoveSetACB}
         onChangeReps={onChangeRepsACB}
         onChangeWeight={onChangeWeightACB}
