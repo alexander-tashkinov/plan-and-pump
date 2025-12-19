@@ -68,10 +68,10 @@ export function HistoryViewDetailed(props) {
 
         {/* Värden */}
         <div className="grid grid-cols-4 text-sm">
-          <div>{summary.heaviestSet.weight ?? 0} kg</div>
-          <div>{summary.totalSets ?? 0}</div>
-          <div>{summary.totalReps ?? 0}</div>
-          <div>{summary.totalWeight ?? 0} kg</div>
+          <div>{summary?.heaviestSet?.weight ?? 0} kg</div>
+          <div>{summary?.totalSets ?? 0}</div>
+          <div>{summary?.totalReps ?? 0}</div>
+          <div>{summary?.totalWeight ?? 0} kg</div>
         </div>
       </div>
     );
