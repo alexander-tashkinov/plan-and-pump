@@ -1,5 +1,5 @@
 import { observer } from "mobx-react-lite";
-import ProfileView from "../views/profileView.jsx";
+import StatisticsView from "../views/statisticsView.jsx";
 import { generateHistorySummary } from "../utils/workoutUtil";
 import { useNavigate } from "react-router-dom";
 
@@ -17,7 +17,7 @@ export const ProfilePresenter = observer(function ProfileRender(props) {
     }   
 
       return (
-        <ProfileView
+        <StatisticsView
           userId={userId}
           isLoading={isLoading}
           error={error}

@@ -1,7 +1,7 @@
 
 // Visar statistik för användarens träningshistorik just nu. 
 
-export default function ProfileView(props) {
+export default function StatisticsView(props) {
     const isLoading = props.isLoading;
     const error = props.error;
     const userId = props.userId;
