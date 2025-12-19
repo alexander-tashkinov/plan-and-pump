@@ -23,23 +23,7 @@ export default function ExploreView(props) {
   const onToggleFilter = props.onToggleFilter;
   const onAddExercise = props.onAddExercise;
   const onShowDetails = props.onShowDetails;
-  const detailsById = props.detailsById || {};
   const detailsLoadingId = props.detailsLoadingId || null;
-  const detailModalId = props.detailModalId || null;
-  const onCloseDetails = props.onCloseDetails;
-
-  function getDetailDescription(detail) {
-    if (!detail) return "";
-    if (detail.description) return detail.description;
-    const translation =
-      detail.translations?.find(
-        (t) =>
-          t?.language === 2 ||
-          t?.language?.id === 2 ||
-          t?.language?.short_name === "en"
-      ) || detail.translations?.[0];
-    return translation?.description || "";
-  }
 
   function userSubmitACB(evt) {
     evt.preventDefault();
@@ -171,8 +155,8 @@ export default function ExploreView(props) {
       </div>
 
       {isLoading || error ? (
-        <SuspenseView promise={isLoading} error={error} /> // ligger här inne i viewn istället för inne i presenter för bättre UX
-                                                           // då filter och sökningen är kvar medan laddningsindikatorn visas
+        <SuspenseView promise={isLoading} error={error} /> // ligger h„r inne i viewn ist„llet f”r inne i presenter f”r b„ttre UX
+                                                           // d† filter och s”kningen „r kvar medan laddningsindikatorn visas
       ) : null}                                           
       {!isLoading && !error && results?.length === 0 && (
         <div>No exercises found.</div>
@@ -184,58 +168,6 @@ export default function ExploreView(props) {
           {results && results.map(renderResultCB)}
         </div>
       </div>
-
-      {detailModalId ? (
-        <div
-          className="fixed inset-0 bg-black/70 flex items-center justify-center px-4 py-8 z-50"
-          onClick={onCloseDetails}
-        >
-          <div
-            className="w-full max-w-lg bg-neutral-900 text-white rounded-2xl border border-neutral-800 shadow-2xl p-6 relative"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <button
-              className="absolute top-3 right-3 text-neutral-300 hover:text-white cursor-pointer"
-              onClick={onCloseDetails}
-              aria-label="Close details"
-            >
-              ✕
-            </button>
-
-            <h2 className="text-2xl font-semibold mb-4 text-center">Exercise details</h2>
-
-            {detailsLoadingId === detailModalId ? (
-              <SuspenseView promise={true} />
-            ) : null}
-
-            {detailsLoadingId !== detailModalId && detailModalId && detailsById[detailModalId] && !detailsById[detailModalId].error && (
-              <div className="space-y-3 text-sm leading-relaxed">
-                <div>
-                  <span className="font-semibold">Muscles: </span>
-                  {detailsById[detailModalId].muscles?.map?.((m) => m.name).join(", ") || "N/A"}
-                </div>
-                <div className="text-neutral-200 whitespace-pre-wrap">
-                  {getDetailDescription(detailsById[detailModalId])
-                    ? getDetailDescription(detailsById[detailModalId]).replace(/<[^>]+>/g, "")
-                    : "No description available."}
-                </div>
-              </div>
-            )}
-
-            {detailsLoadingId !== detailModalId && detailModalId && detailsById[detailModalId] && detailsById[detailModalId].error && (
-              <div className="text-center">
-                <SuspenseView error={detailsById[detailModalId].error} />
-              </div>
-            )}
-
-            {!detailsLoadingId && detailModalId && !detailsById[detailModalId] && (
-              <div className="text-center">
-                <SuspenseView noDataText="No details loaded." />
-              </div>
-            )}
-          </div>
-        </div>
-      ) : null}
     </div>
   );
 }

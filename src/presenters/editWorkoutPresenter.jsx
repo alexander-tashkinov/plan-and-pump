@@ -1,6 +1,8 @@
 import { observer } from "mobx-react-lite";
+import { useRef, useState } from "react";
 import EditWorkoutView2 from "../views/editWorkoutView2";
 import SummaryView from "../views/summaryView";
+import TopDropOverlay from "../components/topDropOverlay.jsx";
 
 const EditWorkoutPresenter = observer(function EditWorkoutRender({ model }) {
   const trainingModel = model.training;
@@ -9,6 +11,9 @@ const EditWorkoutPresenter = observer(function EditWorkoutRender({ model }) {
   const userId = firebase.currentUserId;
   const exercises = workout?.exercises;
   const summary = workout?.summary;
+  const overlayTimerRef = useRef(null);
+  const [overlayText, setOverlayText] = useState("");
+  const [overlayVisible, setOverlayVisible] = useState(false);
 
   function onAddSetACB(exerciseId) {
     trainingModel.addSet(exerciseId, 0, 0);
@@ -39,8 +44,15 @@ const EditWorkoutPresenter = observer(function EditWorkoutRender({ model }) {
       firebase.setErrorMessage && firebase.setErrorMessage("You must be logged in to save workouts.");
       return;
     }
+    const workoutName = workout?.name || "Workout";
     trainingModel.completeWorkout();
     firebase.saveWorkoutToFirebase(userId, workout);
+    setOverlayText(`${workoutName} saved!`);
+    setOverlayVisible(true);
+    if (overlayTimerRef.current) {
+      clearTimeout(overlayTimerRef.current);
+    }
+    overlayTimerRef.current = setTimeout(() => setOverlayVisible(false), 2000);
   }
 
   function onResetWorkoutACB() {
@@ -48,28 +60,31 @@ const EditWorkoutPresenter = observer(function EditWorkoutRender({ model }) {
   }
 
   return (
-    <div className="max-w-6xl mx-auto text-white grid lg:grid-cols-[1.6fr_1fr] gap-6">
-      <EditWorkoutView2
-        workout={workout}
-        exercises={exercises}
-        onAddSet={onAddSetACB}
-        onRemoveSet={onRemoveSetACB}
-        onChangeReps={onChangeRepsACB}
-        onChangeWeight={onChangeWeightACB}
-        onRemoveExercise={onRemoveExerciseACB}
-        onRenameWorkout={onRenameWorkoutACB}
-        loadingWorkout={trainingModel.loadingWorkout}
-        error={trainingModel.error}
-      />
-      <SummaryView
-        summary={summary}
-        workout={workout}
-        onCompleteWorkout={onCompleteWorkoutACB}
-        onResetWorkout={onResetWorkoutACB}
-        loadingWorkout={trainingModel.loadingWorkout}
-        error={trainingModel.error}
-      />
-    </div>
+    <>
+      <div className="max-w-6xl mx-auto text-white grid lg:grid-cols-[1.6fr_1fr] gap-6">
+        <EditWorkoutView2
+          workout={workout}
+          exercises={exercises}
+          onAddSet={onAddSetACB}
+          onRemoveSet={onRemoveSetACB}
+          onChangeReps={onChangeRepsACB}
+          onChangeWeight={onChangeWeightACB}
+          onRemoveExercise={onRemoveExerciseACB}
+          onRenameWorkout={onRenameWorkoutACB}
+          loadingWorkout={trainingModel.loadingWorkout}
+          error={trainingModel.error}
+        />
+        <SummaryView
+          summary={summary}
+          workout={workout}
+          onCompleteWorkout={onCompleteWorkoutACB}
+          onResetWorkout={onResetWorkoutACB}
+          loadingWorkout={trainingModel.loadingWorkout}
+          error={trainingModel.error}
+        />
+      </div>
+      <TopDropOverlay show={overlayVisible} text={overlayText} />
+    </>
   );
 });
 

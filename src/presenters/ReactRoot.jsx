@@ -26,6 +26,7 @@ export const ReactRoot = observer(function ReactRoot({ model }) {
         <Route path="/explore" element={<ExplorePresenter model = { model } />} />
         <Route path="/profile" element={<ProfilePresenter2 model = {model}/>} />
         <Route path="/edit" element = {<EditWorkoutPresenter model = {model}/>}/>
+        <Route path="/history" element={<ProfilePresenter2 model={model} />} />
       </Routes>
     </BrowserRouter>
   );

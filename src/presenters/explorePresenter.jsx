@@ -10,6 +10,8 @@ import { placeholder,
  } from "../utils/exploreUtils.js";
 import { fetchExerciseDetails } from "../utils/plansUtil.js";
 import { useRef, useState } from "react";
+import { DetailsView } from "../views/detailsView.jsx";
+import TopDropOverlay from "../components/topDropOverlay.jsx";
 
 function mapExerciseToViewModelACB(exercise) {
   const name = getEnglishName(exercise);
@@ -30,6 +32,9 @@ const ExplorePresenter = observer(function ExploreRender(props) {
   const [detailsLoadingId, setDetailsLoadingId] = useState(null);
   const [detailModalId, setDetailModalId] = useState(null);
   const didInitSearchRef = useRef(false);
+  const overlayTimerRef = useRef(null);
+  const [overlayText, setOverlayText] = useState("");
+  const [overlayVisible, setOverlayVisible] = useState(false);
 
   function runSearchACB(base, filters, options = {}) {
     const { persist = true } = options;
@@ -70,6 +75,15 @@ const ExplorePresenter = observer(function ExploreRender(props) {
 
   function onAddExerciseACB(exerciseViewModel){
     trainingModel.addExercise(exerciseViewModel.originalApiObject);
+    const msg = `${exerciseViewModel?.name || "Exercise"} added to current workout`;
+    setOverlayText(msg);
+    setOverlayVisible(true);
+    if (overlayTimerRef.current) {
+      clearTimeout(overlayTimerRef.current);
+    }
+    overlayTimerRef.current = setTimeout(() => {
+      setOverlayVisible(false);
+    }, 2000);
   }
 
   async function onShowDetailsACB(exerciseViewModel) {
@@ -105,23 +119,31 @@ const ExplorePresenter = observer(function ExploreRender(props) {
       : promiseState.error || null;
 
   return (
-    <ExploreView
-      query={trainingModel.searchParams?.name__search || ""}
-      onQueryChange={onQueryChangeACB}
-      onSearch={onSearchACB}
-      onAddExercise={onAddExerciseACB}
-      bodyParts={BODY_PARTS}
-      selectedFilters={trainingModel.searchParams?.filters || []}
-      onToggleFilter={onToggleFilterACB}
-      results={results}
-      isLoading={isLoading}
-      error={error}
-      onShowDetails={onShowDetailsACB}
-      detailsById={detailsById}
-      detailsLoadingId={detailsLoadingId}
-      detailModalId={detailModalId}
-      onCloseDetails={() => setDetailModalId(null)}
-    />
+    <>
+      <ExploreView
+        query={trainingModel.searchParams?.name__search || ""}
+        onQueryChange={onQueryChangeACB}
+        onSearch={onSearchACB}
+        onAddExercise={onAddExerciseACB}
+        bodyParts={BODY_PARTS}
+        selectedFilters={trainingModel.searchParams?.filters || []}
+        onToggleFilter={onToggleFilterACB}
+        results={results}
+        isLoading={isLoading}
+        error={error}
+        onShowDetails={onShowDetailsACB}
+        detailsLoadingId={detailsLoadingId}
+      />
+
+      <DetailsView
+        isOpen={!!detailModalId}
+        detailId={detailModalId}
+        detailsById={detailsById}
+        detailsLoadingId={detailsLoadingId}
+        onClose={() => setDetailModalId(null)}
+      />
+      <TopDropOverlay show={overlayVisible} text={overlayText} />
+    </>
   );
 });
 
