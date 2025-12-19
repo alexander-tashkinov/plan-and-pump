@@ -16,7 +16,7 @@ const EditWorkoutPresenter = observer(function EditWorkoutRender({ model }) {
   const [overlayVisible, setOverlayVisible] = useState(false);
 
   function onAddSetACB(exerciseId) {
-    trainingModel.addSet(exerciseId, 0, 0);
+    trainingModel.copySet(exerciseId);
   }
 
   function onRemoveSetACB(exerciseId, setID) {

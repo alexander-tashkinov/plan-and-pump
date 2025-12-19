@@ -173,6 +173,18 @@ export class TrainingModel {
         this.updateWorkoutSummary();
     }
 
+    copySet(exerciseId) {
+        const exercise = this.currentWorkout.exercises.find(ex => ex.exerciseId === exerciseId);
+        if (!exercise) return;
+
+        const sets = exercise.sets;
+        const lastSet = sets[sets.length - 1];
+        const newSet = this.createSet(lastSet.reps, lastSet.weight);
+        sets.push(newSet);
+
+        this.updateWorkoutSummary();
+    }
+
     changeReps(exerciseId, setID, reps) {
         if(reps < 0){
             throw new Error("Reps cant be less than 0");
