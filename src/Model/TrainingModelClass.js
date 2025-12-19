@@ -211,12 +211,11 @@ export class TrainingModel {
             this.currentWorkout.isCompleted = true;
             this.currentWorkout.dateCompleted = setDate();
             this.currentWorkout.timeCompleted = setTime();
-            resetSetIDCounter();
+            this.currentWorkout.name = generateWorkoutName(this.currentWorkout);
             this.updateWorkoutSummary();
+            
+            resetSetIDCounter();
             this.currentWorkout = this.createEmptyWorkout();
-            if (!this.currentWorkout.name) {
-                this.currentWorkout.name = generateWorkoutName(this.currentWorkout);
-            }
         }
     }
 
