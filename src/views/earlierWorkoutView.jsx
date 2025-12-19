@@ -12,7 +12,7 @@ export default function EarlierWorkoutView(props) {
       >
         <div>Set {setIndex + 1}</div>
         <div>Reps: {set.reps}</div>
-        <div>Vikt: {set.weight} kg</div>
+        <div>Weight: {set.weight} kg</div>
       </div>
     );
     }

@@ -35,12 +35,13 @@ export function generateWorkoutName(workout){
 
 /**
  * Generates a default workout name based on the day of the week
- * eg. "Monday Workout", "Friday Workout"
+ * eg. "Monday: Workout", "Friday: Workout"
  * @returns string
  */
 export function generateDefaultWorkoutName() {
     const day = new Date().toLocaleDateString('en-US', { weekday: 'long' });
-    return `${day} Workout`;
+    const defaultName = day + ": Workout";
+    return defaultName;
 }
 
 /**
@@ -86,20 +87,22 @@ export function generateWorkoutSummary(workout){
     let totalSets = 0;
     let totalReps = 0;
     let totalWeight = 0;
-    let heaviestSet = 0;
+    let heaviestSet = { weight: 0, reps: 0, exerciseName: "" };
 
-    function sumSetAttributeCB(set){
+    function sumSetAttributeCB(set, exercise){
         totalReps += set.reps;
         totalWeight += set.reps * set.weight;
 
-        if(set.weight > heaviestSet){
-            heaviestSet = set.weight;
+        if(set.weight > heaviestSet.weight){
+            heaviestSet = { weight: set.weight,
+                            reps: set.reps, 
+                            exerciseName: exercise.exerciseName || "Unnamed exercise"};
         }
     }
 
     function sumExerciseCB(exercise){
         totalSets += exercise.sets.length;
-        exercise.sets.forEach(sumSetAttributeCB);
+        exercise.sets.forEach(set =>sumSetAttributeCB(set, exercise));
     }
 
     workout.exercises.forEach(sumExerciseCB);
@@ -111,4 +114,79 @@ export function generateWorkoutSummary(workout){
         totalWeight,
         heaviestSet
     }
+}
+
+/**
+ * Creates a summary from an array of workouts
+ * @param {*} workouts The array of workouts to generate the history summary from (userWorkouts)
+ */
+export function generateHistorySummary(workouts){
+    if(!Array.isArray(workouts)) return null;
+
+    const totalWorkouts = workouts.length;
+    let heaviestSet = { weight: 0, reps: 0, exerciseName: "" };
+    const yearly = {};
+
+    let totalSets = 0;
+    let totalReps = 0;
+    let totalWeight = 0;
+
+    function getYear(dateStr) {
+        return new Date(dateStr).getFullYear();
+    }
+
+    function getMonthName(dateStr) {
+        return new Date(dateStr).toLocaleString("en-US", { month: "long" });
+    }
+    
+    function sumSetCB(set, exercise, monthStats) {
+        monthStats.totalReps += set.reps;
+        monthStats.totalWeight += set.reps * set.weight;
+
+        if (set.weight > heaviestSet.weight) {
+            heaviestSet = {
+                weight: set.weight,
+                reps: set.reps,
+                exerciseName: exercise.exerciseName || "Unnamed exercise",
+            };
+        }
+    }
+
+    function sumExerciseCB(exercise, monthStats) {
+        monthStats.totalSets += exercise.sets.length;
+        exercise.sets.forEach(set => sumSetCB(set, exercise, monthStats));
+    }
+
+
+    function sumWorkoutCB(workout) {
+        if (!workout?.dateStarted) return;
+
+        const year = getYear(workout.dateStarted);
+        const month = getMonthName(workout.dateStarted);
+
+        if (!yearly[year]) {
+            yearly[year] = { monthly: {} };
+        }
+
+        if (!yearly[year].monthly[month]) {
+            yearly[year].monthly[month] = {
+                totalWorkouts: 0,
+                totalSets: 0,
+                totalReps: 0,
+                totalWeight: 0,
+            };
+        }
+        const monthStats = yearly[year].monthly[month];
+        monthStats.totalWorkouts += 1;
+
+        workout.exercises.forEach(exercise => sumExerciseCB(exercise, monthStats));
+    }
+
+    workouts.forEach(sumWorkoutCB);
+
+    return {
+        totalWorkouts,
+        heaviestSet,
+        yearly
+    };
 }

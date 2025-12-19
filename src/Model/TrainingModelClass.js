@@ -72,7 +72,7 @@ export class TrainingModel {
                        totalSets: 0,
                        totalReps: 0,
                        totalWeight: 0,
-                       heaviestSet: 0
+                       heaviestSet: { weight: 0, reps: 0, exerciseName: ""}
             }
         };
 
@@ -142,6 +142,7 @@ export class TrainingModel {
         const newExercise = this.createExerciseInWorkout(exercise);
         this.currentWorkout.exercises.push(newExercise);
         this.updateWorkoutSummary();
+        this.currentWorkout.name = generateWorkoutName(this.currentWorkout);
         this.addSet(newExercise.exerciseId, 0, 0);
         console.log("addExercise called");
     }
@@ -150,6 +151,7 @@ export class TrainingModel {
         this.currentWorkout.exercises =
             this.currentWorkout.exercises.filter(ex => ex.exerciseId !== exerciseId);
         this.updateWorkoutSummary();
+        this.currentWorkout.name = generateWorkoutName(this.currentWorkout);
     }
 
     createSet(reps, weight) {
@@ -213,7 +215,7 @@ export class TrainingModel {
             this.currentWorkout.timeCompleted = setTime();
             this.currentWorkout.name = generateWorkoutName(this.currentWorkout);
             this.updateWorkoutSummary();
-            
+
             resetSetIDCounter();
             this.currentWorkout = this.createEmptyWorkout();
         }

@@ -6,8 +6,9 @@ import "../style.css";
 import { observer } from "mobx-react-lite";
 import HomePresenter from "./homePresenter.jsx";
 import ExplorePresenter from "./explorePresenter.jsx";
-import ProfilePresenter2 from "./profilePresenter2.jsx";
+import HistoryPresenter from "./historyPresenter.jsx";
 import { NavbarPresenter } from "./navbarPresenter.jsx";
+import {ProfilePresenter} from "./profilePresenter.jsx";
 import { BrowserRouter, Routes, Route } from "react-router-dom"
 import EditWorkoutPresenter from "./editWorkoutPresenter.jsx";
 import { SuspenseView } from "../views/suspenseView.jsx";
@@ -24,9 +25,9 @@ export const ReactRoot = observer(function ReactRoot({ model }) {
         <Route path="/" element={<HomePresenter model={model} />} />
         <Route path="/login" element={<HomePresenter model={model} initialMode="login" />} />
         <Route path="/explore" element={<ExplorePresenter model = { model } />} />
-        <Route path="/profile" element={<ProfilePresenter2 model = {model}/>} />
+        <Route path="/profile" element={<ProfilePresenter model = {model}/>} />
         <Route path="/edit" element = {<EditWorkoutPresenter model = {model}/>}/>
-        <Route path="/history" element={<ProfilePresenter2 model={model} />} />
+        <Route path="/history" element={<HistoryPresenter model={model} />} />
       </Routes>
     </BrowserRouter>
   );
