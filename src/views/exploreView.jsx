@@ -28,6 +28,19 @@ export default function ExploreView(props) {
   const detailModalId = props.detailModalId || null;
   const onCloseDetails = props.onCloseDetails;
 
+  function getDetailDescription(detail) {
+    if (!detail) return "";
+    if (detail.description) return detail.description;
+    const translation =
+      detail.translations?.find(
+        (t) =>
+          t?.language === 2 ||
+          t?.language?.id === 2 ||
+          t?.language?.short_name === "en"
+      ) || detail.translations?.[0];
+    return translation?.description || "";
+  }
+
   function userSubmitACB(evt) {
     evt.preventDefault();
     if (onSearch) onSearch();
@@ -57,11 +70,11 @@ export default function ExploreView(props) {
         <CardHeader className="flex flex-row items-start justify-between space-y-0 pb-4">
           <div>
             <CardTitle className="text-xl mb-1">{exercise.name}</CardTitle>
-            <CardDescription className="text-xs text-neutral-300">
+            <CardDescription className="text-sm text-neutral-300">
               {exercise.descriptionSnippet}
             </CardDescription>
           </div>
-          <CardAction className="ml-4 text-xs font-semibold text-yellow-400 whitespace-nowrap">
+          <CardAction className="ml-4 text-sm font-semibold text-yellow-400 whitespace-nowrap">
             {exercise.type}
           </CardAction>
         </CardHeader>
@@ -76,13 +89,13 @@ export default function ExploreView(props) {
 
         <CardFooter className="flex flex-col gap-3 pt-0">
           <button
-            className="w-full rounded-full bg-yellow-500 text-black text-sm font-semibold py-2 hover:bg-yellow-400 transition cursor-pointer"
+            className="w-full rounded-full bg-yellow-500 text-black text-base font-semibold py-2 hover:bg-yellow-400 transition cursor-pointer"
             onClick={() => userAddExerciseACB(exercise)}
           >
             Add
           </button>
           <button
-            className="w-full rounded-full bg-neutral-900 text-white text-sm font-semibold py-2 border border-neutral-700 hover:bg-neutral-800 transition cursor-pointer"
+            className="w-full rounded-full bg-neutral-900 text-white text-base font-semibold py-2 border border-neutral-700 hover:bg-neutral-800 transition cursor-pointer"
             onClick={() => onShowDetails && onShowDetails(exercise)}
           >
             {isLoadingDetails ? "Loading..." : "Details"}
@@ -95,7 +108,7 @@ export default function ExploreView(props) {
   function renderBodyPartCB(part) {
     const isActive = selectedFilters.includes(part.key);
     const baseClasses =
-      "flex flex-col items-center justify-center w-20 h-20 rounded-md border text-xs font-semibold cursor-pointer transition";
+      "flex flex-col items-center justify-center w-20 h-20 rounded-md border text-sm font-semibold cursor-pointer transition";
     const activeClasses = isActive
       ? "bg-yellow-400 border-yellow-400 text-black"
       : "bg-white border-black text-black hover:bg-neutral-100";
@@ -202,8 +215,8 @@ export default function ExploreView(props) {
                   {detailsById[detailModalId].muscles?.map?.((m) => m.name).join(", ") || "N/A"}
                 </div>
                 <div className="text-neutral-200 whitespace-pre-wrap">
-                  {detailsById[detailModalId].description
-                    ? detailsById[detailModalId].description.replace(/<[^>]+>/g, "")
+                  {getDetailDescription(detailsById[detailModalId])
+                    ? getDetailDescription(detailsById[detailModalId]).replace(/<[^>]+>/g, "")
                     : "No description available."}
                 </div>
               </div>
