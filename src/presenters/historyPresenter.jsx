@@ -78,8 +78,14 @@ const ProfilePresenter2 = observer(function ProfilePresenter2({ model }) {
       />
 
       {selectedWorkout && (
-        <div className="fixed inset-0 bg-black bg-opacity-70 flex items-center justify-center z-50">
-            <div className="bg-neutral-900 rounded-lg shadow-lg p-6 w-full max-w-2xl max-h-[90vh] overflow-y-auto">
+        <div
+          className="fixed inset-0 bg-black bg-opacity-70 flex items-center justify-center z-50"
+          onClick={goBackACB}
+        >
+            <div
+              className="bg-neutral-900 rounded-lg shadow-lg p-6 w-full max-w-2xl max-h-[90vh] overflow-y-auto"
+              onClick={(e) => e.stopPropagation()}
+            >
             <EarlierWorkoutView
               workout={selectedWorkout}
               onGoBack={goBackACB}
