@@ -28,7 +28,7 @@ export function DetailsView({
 
   return (
     <div
-      className="fixed inset-0 bg-black/70 flex items-center justify-center px-4 py-8 z-50"
+      className="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center px-4 py-8 z-50"
       onClick={onClose}
     >
       <div

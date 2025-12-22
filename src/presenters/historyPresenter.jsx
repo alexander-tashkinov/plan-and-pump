@@ -79,7 +79,7 @@ const ProfilePresenter2 = observer(function ProfilePresenter2({ model }) {
 
       {selectedWorkout && (
         <div
-          className="fixed inset-0 bg-black bg-opacity-70 flex items-center justify-center z-50"
+          className="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center z-50"
           onClick={goBackACB}
         >
             <div
