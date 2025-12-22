@@ -3,6 +3,7 @@
 Fitness planner built with React, MobX, and Firebase (Auth + Firestore), bundled by Vite.
 
 ## What this project does
+
 Our app is a workout planning web application for people who want quick, structured
 gym or home workouts without having to think too much. Users can search exercises
 from an external exercise API, filter by muscle group or equipment, and add them to
@@ -11,14 +12,17 @@ adjusted over time. The app focuses on making it very fast to build a balanced w
 and see what you did in previous sessions.
 
 ## What has been done
+
 - Vite + React setup with Tailwind integration.
 - Firebase initialization (auth + firestore) and helpers (`firebaseAuth.js`, `firebase.js`).
-- Auth flow on the home page (welcome → login/signup) wired to Firebase.
+- Auth flow on the home page (welcome -> login/signup) wired to Firebase.
 - MobX models for workouts (`TrainingModelClass`) and user data (`UserDataModelClass`).
 - Firestore CRUD helpers for `users/{uid}/workouts`.
 - Navbar connected to auth state with sign-out.
+- Explore view cards now show only exercise title and type (description removed).
 
-## What’s planned/remaining
+## What's planned/remaining
+
 - Add “Forgot password” flow using `sendPasswordReset`.
 - Display workout history/profile details using loaded `userWorkouts`.
 - Harden validation/error messages in auth forms.
@@ -26,6 +30,7 @@ and see what you did in previous sessions.
 - Consider code-splitting to shrink bundle size.
 
 ## Project structure (purpose per folder/file)
+
 - `index.html` – Vite entry HTML.
 - `vite.config.js` – Vite + React + Tailwind plugins.
 - `src/main.jsx` – App entry; starts auth listener and mounts `ReactRoot`.
@@ -50,10 +55,16 @@ and see what you did in previous sessions.
 - `src/components/` – Reusable UI pieces.
 
 ## How to run locally
+
 ```bash
 npm install
 npm run dev
 # open the printed localhost URL (default http://localhost:5173)
+npm run build
+npm run preview
+# open the printed localhost URL
 ```
-## App in webb 
+
+## App in webb
+
 https://planpump.web.app/
