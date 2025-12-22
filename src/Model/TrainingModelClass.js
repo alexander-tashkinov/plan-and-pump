@@ -173,6 +173,12 @@ export class TrainingModel {
         this.updateWorkoutSummary();
     }
 
+    getSetCount(exerciseId) {
+        const exercise = this.currentWorkout?.exercises?.find(ex => ex.exerciseId === exerciseId);
+        if (!exercise || !Array.isArray(exercise.sets)) return 0;
+        return exercise.sets.length;
+    }
+
     copySet(exerciseId) {
         const exercise = this.currentWorkout.exercises.find(ex => ex.exerciseId === exerciseId);
         if (!exercise) return;

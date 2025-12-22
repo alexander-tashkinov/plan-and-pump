@@ -43,12 +43,14 @@ export default function EditWorkoutView2(props) {
           onChange={onChangeWeightACB}
         />
 
-        <button
-          onClick={onRemoveSetACB}
-          className="text-xs px-2 py-1 rounded bg-red-700 hover:bg-red-600"
-        >
-          Remove
-        </button>
+        {props.getSetCount(exerciseId) > 1 && (
+          <button
+            onClick={onRemoveSetACB}
+            className="text-xs px-2 py-1 rounded bg-red-700 hover:bg-red-600"
+          >
+            Remove
+          </button>
+        )}
       </div>
     );
   }

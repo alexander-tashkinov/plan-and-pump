@@ -23,6 +23,10 @@ const EditWorkoutPresenter = observer(function EditWorkoutRender({ model }) {
     trainingModel.removeSet(exerciseId, setID);
   }
 
+  function getSetCountACB(exerciseId) {
+    return trainingModel.getSetCount(exerciseId);
+  }
+
   function onChangeRepsACB(exerciseId, setID, reps) {
     trainingModel.changeReps(exerciseId, setID, reps);
   }
@@ -67,6 +71,7 @@ const EditWorkoutPresenter = observer(function EditWorkoutRender({ model }) {
           exercises={exercises}
           onAddSet={onAddSetACB}
           onRemoveSet={onRemoveSetACB}
+          getSetCount={getSetCountACB}
           onChangeReps={onChangeRepsACB}
           onChangeWeight={onChangeWeightACB}
           onRemoveExercise={onRemoveExerciseACB}
