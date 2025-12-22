@@ -2,7 +2,6 @@ import {
   Card,
   CardAction,
   CardContent,
-  CardDescription,
   CardFooter,
   CardHeader,
   CardTitle,
@@ -54,9 +53,6 @@ export default function ExploreView(props) {
         <CardHeader className="flex flex-row items-start justify-between space-y-0 pb-4">
           <div>
             <CardTitle className="text-xl mb-1">{exercise.name}</CardTitle>
-            <CardDescription className="text-sm text-neutral-300">
-              {exercise.descriptionSnippet}
-            </CardDescription>
           </div>
           <CardAction className="ml-4 text-sm font-semibold text-yellow-400 whitespace-nowrap">
             {exercise.type}
