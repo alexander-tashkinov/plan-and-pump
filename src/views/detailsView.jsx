@@ -35,14 +35,6 @@ export function DetailsView({
         className="w-full max-w-lg bg-neutral-900 text-white rounded-2xl border border-neutral-800 shadow-2xl p-6 relative"
         onClick={(e) => e.stopPropagation()}
       >
-        <button
-          className="absolute top-3 right-3 text-neutral-300 hover:text-white"
-          onClick={onClose}
-          aria-label="Close details"
-        >
-          X
-        </button>
-
         <h2 className="text-2xl font-semibold mb-4 text-center">Exercise details</h2>
 
         {isLoading ? <SuspenseView promise={true} /> : null}
@@ -72,6 +64,16 @@ export function DetailsView({
             <SuspenseView noDataText="No details loaded." />
           </div>
         ) : null}
+
+        <div className="flex justify-center pt-6">
+          <button
+            className="px-4 py-2 rounded-2xl bg-neutral-700 text-white font-semibold"
+            onClick={onClose}
+            aria-label="Close details"
+          >
+            Go Back
+          </button>
+        </div>
       </div>
     </div>
   );
