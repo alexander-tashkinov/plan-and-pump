@@ -52,7 +52,12 @@ and see what you did in previous sessions.
 - `src/utils/` – Utility functions (date/time, workout ids/summary, promises).
 - `src/constants/` – Shared constants (e.g., body parts).
 - `src/assets/` – Images/fonts.
-- `src/components/` – Reusable UI pieces.
+- `src/components/` - Reusable UI pieces.
+
+## Third-party UI components
+
+- shadcn/ui Card component (adapted) in `src/components/actionCard.jsx`, used in
+  `src/views/exploreView.jsx` for the boxes displaying the exercies in search.
 
 ## How to run locally
 
