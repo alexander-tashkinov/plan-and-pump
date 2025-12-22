@@ -69,13 +69,13 @@ export default function ExploreView(props) {
 
         <CardFooter className="flex flex-col gap-3 pt-0">
           <button
-            className="w-full rounded-full bg-yellow-500 text-black text-base font-semibold py-2 hover:bg-yellow-400 transition cursor-pointer"
+            className="w-full rounded-full bg-yellow-500 text-black text-base font-semibold py-2 hover:bg-yellow-400 transition"
             onClick={() => userAddExerciseACB(exercise)}
           >
             Add
           </button>
           <button
-            className="w-full rounded-full bg-neutral-900 text-white text-base font-semibold py-2 border border-neutral-700 hover:bg-neutral-800 transition cursor-pointer"
+            className="w-full rounded-full bg-neutral-900 text-white text-base font-semibold py-2 border border-neutral-700 hover:bg-neutral-800 transition"
             onClick={() => onShowDetails && onShowDetails(exercise)}
           >
             {isLoadingDetails ? "Loading..." : "Details"}
@@ -88,7 +88,7 @@ export default function ExploreView(props) {
   function renderBodyPartCB(part) {
     const isActive = selectedFilters.includes(part.key);
     const baseClasses =
-      "flex flex-col items-center justify-center w-20 h-20 rounded-md border text-sm font-semibold cursor-pointer transition";
+      "flex flex-col items-center justify-center w-20 h-20 rounded-md border text-sm font-semibold transition";
     const activeClasses = isActive
       ? "bg-yellow-400 border-yellow-400 text-black"
       : "bg-white border-black text-black hover:bg-neutral-100";

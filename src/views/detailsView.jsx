@@ -36,7 +36,7 @@ export function DetailsView({
         onClick={(e) => e.stopPropagation()}
       >
         <button
-          className="absolute top-3 right-3 text-neutral-300 hover:text-white cursor-pointer"
+          className="absolute top-3 right-3 text-neutral-300 hover:text-white"
           onClick={onClose}
           aria-label="Close details"
         >
