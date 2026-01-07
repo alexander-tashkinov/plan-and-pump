@@ -19,21 +19,22 @@ export function NavbarView({ user, onSignOut, currentPath = "/" }) {
 
       {/* Center container: navigation (always centered) */}
       <div className="flex-none flex space-x-6 text-sm justify-center">
-        <NavLink to="/" >Home</NavLink>
-        <NavLink to="/explore">Browse</NavLink>
+        <NavLink to="/" className={linkClass("/")}>Home</NavLink>
+        <NavLink to="/explore" className={linkClass("/explore")}>Browse</NavLink>
 
         {user ? (
           <>
-            <NavLink to="/edit">Workout</NavLink>
-            <NavLink to="/history">History</NavLink>
+            <NavLink to="/edit" className={linkClass("/edit")}>Workout</NavLink>
+            <NavLink to="/history" className={linkClass("/history")}>History</NavLink>
           </>
         ) : null}
       </div>
 
       {/* Right container: user info */}
       <div className="flex-1 flex items-center justify-end gap-3 text-sm">
-        <NavLink to={user ? "/profile" : "/login"}
-          className={linkClass("/profile")}
+        <NavLink
+          to={user ? "/profile" : "/login"}
+          className={linkClass(user ? "/profile" : "/login")}
         >
           {displayName}
         </NavLink>
